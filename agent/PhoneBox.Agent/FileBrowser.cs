@@ -315,6 +315,7 @@ public sealed class FileBrowser(ConfigStore config, ILogger<FileBrowser> log)
 
     private static bool HasExecuteBit(string path)
     {
+        if (OperatingSystem.IsWindows()) return false;
         try { return (File.GetUnixFileMode(path) & (UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute)) != 0; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException) { return false; }
     }

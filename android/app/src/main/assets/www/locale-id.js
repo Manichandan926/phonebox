@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "id": {
     "strings": {
+      "s.ap.widgetSettingsTab": "Pengaturan",
+      "s.ap.widgetAppearanceTab": "Tampilan",
+      "s.ap.useGlobalFill": "Gunakan isian widget global",
+      "s.ap.controlColor": "Warna latar tombol dan daftar",
+      "s.ap.controlFill": "Opasitas latar tombol dan daftar",
+      "s.ap.textColor": "Warna teks",
+      "s.ap.elementColor": "Warna ikon kontrol dan garis pilihan",
+      "s.ap.sliderColor": "Warna penggeser",
+      "s.ap.sliderFill": "Opasitas isian penggeser",
+      "s.display.noShadows": "Nonaktifkan bayangan",
+      "s.display.widgetFill": "Isian latar widget",
       "s.llamaswap.title": "Statistik llama-swap",
       "s.llamaswap.hint": "Tampilkan router LLM lokal di widget llama-swap: model mana yang dimuat, permintaan yang berjalan beserta waktunya, permintaan dan token hari ini, serta kecepatan generasi (nonaktif secara bawaan). Hanya penghitung, nama model, serta id dan waktu berjalan setiap permintaan yang berjalan yang dikirim ke ponsel — tidak pernah prompt, permintaan, atau respons. Versi router dan waktu permintaan terakhir juga dikirim.",
       "s.llamaswap.url": "Alamat server (kosong = nonaktif)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Menampilkan sesi Mistral Vibe terbaru di widget Sesi AI (mati secara bawaan). Hanya metadata sesi dan penghitung token yang disimpan; prompt, balasan, dan argumen alat tidak pernah ditampilkan, disimpan, atau dikirim.",
       "s.vibe.sessions": "Tampilkan sesi Vibe",
       "s.vibe.shareSessionTitles": "Tampilkan judul sesi Vibe di ponsel (Vibe menulis judul untuk setiap sesi)",
+      "s.vibe.approvalsHint": "Permintaan persetujuan Mistral Vibe mencapai ponsel melalui koneksi loopback agen ke server aplikasi Vibe lokal. Nonaktif sampai Anda mengaktifkannya di sini. Gerbang per-widget yang sama seperti persetujuan lainnya juga berlaku.",
+      "s.vibe.askOnPhone": "Minta di ponsel untuk Vibe",
+      "s.vibe.timeout": "Detik sebelum terminal mengambil alih",
+      "s.vibe.timeoutReinstall": "Perubahan ini akan berlaku untuk permintaan baru; permintaan yang ada menggunakan nilai saat muncul.",
       "s.gentleShell.title": "Sesi Gentle Shell",
       "s.gentleShell.hint": "Tampilkan sesi Gentle Shell terbaru di widget sesi AI (nonaktif secara bawaan). Gentle Shell memakai folder agent sendiri, jadi sesinya tampil sebagai entri tersendiri di samping sesi Pi. Hanya metadata sesi dan penghitung token yang disimpan; prompt, balasan, dan argumen alat tidak pernah ditampilkan, disimpan, atau dikirim. (Satu entri jika Pi menunjuk folder yang sama.)",
       "s.gentleShell.sessions": "Tampilkan sesi Gentle Shell",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "DM {n}"
     },
     "catalog": {
+      "Equalizer": "Ekualiser",
+      "Allow turning the equalizer on and changing it from the phone": "Izinkan menyalakan dan mengubah ekualiser dari ponsel",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Ekualiser sepuluh pita untuk semua yang diputar komputer ini (Linux dengan PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap terpakai",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Sembunyikan saat tidak ada pemberitahuan terbaru (widget di sebelahnya mengambil tempatnya)"
     },
     "panel": {
+      "Equalizer": "Ekualiser",
+      "Equalizer on": "Ekualiser aktif",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Ekualiser nonaktif",
+      "Turn on": "Aktifkan",
+      "Turn off": "Nonaktifkan",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Ekualiser membutuhkan PipeWire (pipewire, pw-cli, pw-dump, dan pactl)",
+      "The equalizer is available on Linux only": "Ekualiser hanya tersedia di Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Tanpa swap",

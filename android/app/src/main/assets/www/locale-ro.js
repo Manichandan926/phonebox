@@ -65,6 +65,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Arată sesiunile recente Mistral Vibe în widgetul de sesiuni AI (oprit implicit). Se păstrează doar metadatele sesiunilor și contoarele de tokenuri; prompturile, răspunsurile și argumentele instrumentelor nu sunt niciodată afișate, stocate sau trimise.",
       "s.vibe.sessions": "Arată sesiunile Vibe",
       "s.vibe.shareSessionTitles": "Arată pe telefon titlurile sesiunilor Vibe (Vibe scrie un titlu pentru fiecare sesiune)",
+      "s.vibe.approvalsHint": "Solicitările de aprobare Mistral Vibe ajung pe telefon prin conexiunea de loopback a agentului la serverul local. Este dezactivat până îl activezi aici. Aceeași restricție per widget ca la celelalte aprobări se aplică și aici.",
+      "s.vibe.askOnPhone": "Cere pe telefon pentru Vibe",
+      "s.vibe.timeout": "Secunde înainte ca terminalul să preia controlul",
+      "s.vibe.timeoutReinstall": "Această modificare va avea efect pentru noile cereri; cererile existente utilizează valoarea de la momentul apariției.",
       "s.gentleShell.title": "Sesiuni Gentle Shell",
       "s.gentleShell.hint": "Arată sesiunile recente Gentle Shell în widgetul de sesiuni AI (oprit implicit). Gentle Shell folosește propriul folder de agent, așa că sesiunile sale apar ca o intrare separată lângă cele ale Pi. Sunt păstrate doar metadatele sesiunii și contoarele de tokeni; prompturile, răspunsurile și argumentele uneltelor nu sunt niciodată afișate, stocate sau trimise. (O singură intrare dacă Pi indică același folder.)",
       "s.gentleShell.sessions": "Arată sesiunile Gentle Shell",
@@ -1254,6 +1258,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "MD {n}"
     },
     "catalog": {
+      "Equalizer": "Egalizator",
+      "Allow turning the equalizer on and changing it from the phone": "Permite pornirea și modificarea egalizatorului de pe telefon",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Egalizator cu zece benzi pentru tot ce redă acest computer (Linux cu PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap folosit",
       "1": "1",
@@ -2024,6 +2031,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ascunde când nu există notificări recente (widgeturile vecine îi iau locul)"
     },
     "panel": {
+      "Equalizer": "Egalizator",
+      "Equalizer on": "Egalizator pornit",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Egalizator oprit",
+      "Turn on": "Pornește",
+      "Turn off": "Oprește",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Egalizatorul necesită PipeWire (pipewire, pw-cli, pw-dump și pactl)",
+      "The equalizer is available on Linux only": "Egalizatorul este disponibil doar pe Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Fără swap",

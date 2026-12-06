@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ko": {
     "strings": {
+      "s.ap.widgetSettingsTab": "설정",
+      "s.ap.widgetAppearanceTab": "모양",
+      "s.ap.useGlobalFill": "전역 위젯 채우기 사용",
+      "s.ap.controlColor": "버튼 및 목록 배경색",
+      "s.ap.controlFill": "버튼 및 목록 배경 불투명도",
+      "s.ap.textColor": "텍스트 색상",
+      "s.ap.elementColor": "컨트롤 아이콘 및 선택 테두리 색상",
+      "s.ap.sliderColor": "슬라이더 색상",
+      "s.ap.sliderFill": "슬라이더 채우기 불투명도",
+      "s.display.noShadows": "그림자 사용 안 함",
+      "s.display.widgetFill": "위젯 배경 채우기",
       "s.llamaswap.title": "llama-swap 통계",
       "s.llamaswap.hint": "로컬 LLM 라우터를 llama-swap 위젯에 표시합니다: 로드된 모델, 경과 시간을 가진 진행 중인 요청, 오늘의 요청 및 토큰 수, 생성 속도 (기본값: 꺼짐). 카운터, 모델 이름, 진행 중인 요청의 id와 경과 시간만 전화로 전송되며 프롬프트, 요청, 응답은 전송되지 않습니다. 라우터 버전과 마지막 요청 시간도 전송됩니다.",
       "s.llamaswap.url": "서버 주소 (비어 있음 = 꺼짐)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "AI 세션 위젯에 최근 Mistral Vibe 세션을 표시합니다(기본값은 꺼짐). 세션 메타데이터와 토큰 수만 보관하며 프롬프트, 답변, 도구 인수는 절대 표시·저장·전송하지 않습니다.",
       "s.vibe.sessions": "Vibe 세션 표시",
       "s.vibe.shareSessionTitles": "휴대폰에 Vibe 세션 제목 표시 (Vibe가 각 세션마다 제목을 만듦)",
+      "s.vibe.approvalsHint": "Mistral Vibe 승인 프롬프트는 에이전트의 루프백 연결을 통해 로컬 Vibe 앱 서버에서 휴대폰으로 전달됩니다. 여기에서 켤 때까지 꺼져 있습니다. 다른 승인과 동일한 위젯별 게이트도 적용됩니다.",
+      "s.vibe.askOnPhone": "전화로 Vibe에 문의",
+      "s.vibe.timeout": "터미널이 인계받기 전까지 초",
+      "s.vibe.timeoutReinstall": "이것은 새로운 프롬프트에 적용됩니다. 기존 프롬프트는 표시될 때 사용한 값을 사용합니다.",
       "s.gentleShell.title": "Gentle Shell 세션",
       "s.gentleShell.hint": "AI 세션 위젯에 최근 Gentle Shell 세션을 표시합니다(기본값 꺼짐). Gentle Shell은 자체 agent 폴더를 사용하므로 해당 세션은 Pi 세션 옆에 별도 항목으로 표시됩니다. 세션 메타데이터와 토큰 카운터만 보관하며 프롬프트, 응답, 도구 인수는 표시·저장·전송되지 않습니다. (Pi가 같은 폴더를 가리키면 항목은 하나만 표시됩니다.)",
       "s.gentleShell.sessions": "Gentle Shell 세션 표시",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "DM {n}"
     },
     "catalog": {
+      "Equalizer": "이퀄라이저",
+      "Allow turning the equalizer on and changing it from the phone": "휴대폰에서 이퀄라이저를 켜고 변경하도록 허용",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "이 컴퓨터에서 재생되는 모든 소리를 위한 10밴드 이퀄라이저(PipeWire가 있는 Linux).",
       "Swap": "스왑",
       "Swap used": "스왑 사용량",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "최근 알림이 없을 때 숨기기 (인접 위젯이 그 자리를 차지합니다)"
     },
     "panel": {
+      "Equalizer": "이퀄라이저",
+      "Equalizer on": "이퀄라이저 켜짐",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "이퀄라이저 꺼짐",
+      "Turn on": "켜기",
+      "Turn off": "끄기",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "이퀄라이저에는 PipeWire가 필요합니다(pipewire, pw-cli, pw-dump, pactl)",
+      "The equalizer is available on Linux only": "이퀄라이저는 Linux에서만 사용할 수 있습니다",
       "Swap": "스왑",
       "SWAP": "스왑",
       "No swap": "스왑 없음",

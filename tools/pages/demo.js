@@ -117,10 +117,18 @@
   const isObs = (type) => type === 'obs' || type.startsWith('obs-');
   // like AgentConfig.Widgets(enabledPagesOnly: true): what may control the computer comes from enabled pages only
   const shownWidgets = (c) => widgets({ ...c, pages: (c.pages || []).filter((p) => p.enabled !== false) });
-  // like PhotoFrame.Shown: a photos widget on an enabled page, or a page with a photo background turned on
-  const photosOn = (c) => shownWidgets(c).some((w) => w.type === 'photos') || (c.pages || []).some((p) => p.enabled !== false && p.photoBg?.enabled);
+  // like PhotoFrame.Shown: a photos widget on an enabled page, or a page with a photo background from the Photo frame's
+  // pictures turned on (a page's own picture needs no photos)
+  const photosOn = (c) => shownWidgets(c).some((w) => w.type === 'photos') || (c.pages || []).some((p) => p.enabled !== false && p.photoBg?.enabled && p.photoBg.source !== 'image');
+  // like AgentConfig's normalizer: dim 0-90 (45 when unset), blur 0-20 (0), an unknown source reads as "photos", and
+  // off is dropped unless the source is the page's own picture (kept, so turning it on again brings it back)
+  const clampInt = (v, def, max) => Number.isFinite(+v) && v !== null && v !== '' ? Math.min(max, Math.max(0, Math.trunc(+v))) : def;
+  const photoBgFor = (pb) => pb && (pb.enabled || pb.source === 'image') ? { enabled: !!pb.enabled, dim: clampInt(pb.dim, 45, 90),
+    blur: clampInt(pb.blur, 0, 20), source: pb.source === 'image' ? 'image' : 'photos' } : null;
   // a saved config without a Discord section keeps the simulated connection; an explicit enabled: false turns it off
   const dcOn = (c) => c.discord?.enabled !== false;
+  // like ControlDeck.EqualizerShown: an Equalizer widget on an enabled page with its control option ticked
+  const eqControl = (c) => shownWidgets(c).some((w) => w.type === 'equalizer' && w.options?.control === true);
   const dcControl = (c) => shownWidgets(c).some((w) => w.type === 'discord' && w.options?.control === true); // DiscordMonitor.WidgetControl
   const dcBar = (c) => shownWidgets(c).some((w) => w.type === 'discord-bar' && w.options?.control === true); // DiscordMonitor.BarControl
   const dcChatOpen = (c) => dcControl(c) || shownWidgets(c).some((w) => w.type === 'discord-chat' && w.options?.control === true); // DiscordMonitor.ChatOpenControl
@@ -164,7 +172,10 @@
       wallpaperRev: c.wallpaperRev ?? null,
       pages: (c.pages || []).map((p) => ({ id: p.id, title: p.title, icon: p.icon, enabled: p.enabled !== false, idleSec: p.idleSec ?? null, appearance: p.appearance ?? null,
         // like AgentConfig.ToPublic: the page's photo background options, without the folder (that stays with the agent)
-        photoBg: p.photoBg && p.photoBg.enabled ? { enabled: true, dim: p.photoBg.dim ?? 45 } : null,
+        photoBg: photoBgFor(p.photoBg),
+        // pictureRev: the agent sets it while the page has its own uploaded picture and uses it; the demo serves no
+        // picture, so a config that sets it also needs /agent/api/wallpaper?page= mocked (see page-picture.spec.js)
+        pictureRev: photoBgFor(p.photoBg)?.enabled && p.photoBg.source === 'image' ? p.pictureRev ?? null : null,
         // like AgentConfig.ToPublic: a page's own upright layout, and each widget's place on it
         upright: p.upright === true ? true : undefined,
         widgets: (p.widgets || []).map((w) => ({ id: w.id, type: w.type, x: w.x, y: w.y, w: w.w, h: w.h, appearance: w.appearance ?? null,
@@ -231,6 +242,8 @@
     // WorkBuddy's card for a read-only tool: Always allow (remembered for the workspace + tool on the agent) only while
     // Settings › General › WorkBuddy › Allow always is on, see wbAlways below
     { tool: 'Read a file', detail: 'src/config/quota.json', description: '', project: 'phonebox-dev', cwd: '/Users/me/work/phonebox-dev', source: 'WorkBuddy', always: true },
+    // a WorkBuddy Elicitation form, answered on the phone (a question card with choices)
+    { tool: 'WorkBuddy has a question', detail: 'Which environment should this deploy to?', source: 'WorkBuddy', project: 'WorkBuddy', cwd: '', kind: 'question', options: [{ value: 'Staging', label: 'Staging' }, { value: 'Production', label: 'Production' }] },
   ];
   // like ClaudeHook.DecideAsync: a WorkBuddy card offers Always allow only with the switch on, and never for a question
   // or a high-risk request; every other source keeps what the sample says (OpenCode's own cards)
@@ -562,6 +575,11 @@
   const actionState = {}; // what a configured control last did: "Running", "Finished", "Stopped"…
   // the agent's audio backend: Windows Core Audio, or pactl on Linux (__demoPulse); otherwise the system output only
   const basicDeckAudio = () => (window.__demoOs || 'windows') !== 'windows' && !window.__demoPulse;
+  // AudioEqualizer: a ten-band equalizer on the computer's PipeWire; elsewhere the agent only says it is unavailable
+  const eq = { enabled: !!window.__demoEqOn, freqs: [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000], gains: new Array(10).fill(0) };
+  const equalizerState = () => (window.__demoOs || 'windows') === 'linux'
+    ? { available: true, enabled: eq.enabled, error: null, freqs: eq.freqs, gains: eq.gains, limit: 12 }
+    : { available: false, enabled: false, error: 'The equalizer is available on Linux only', freqs: eq.freqs, gains: eq.gains, limit: 12 };
   async function deckState() {
     const c = await config(), controls = c.controls || {};
     // the output device follows the computer's volume, and the first player is the one in /api/state
@@ -580,7 +598,8 @@
         available: !/^(app|project|shortcut|focus)$/.test(a.kind) || c.shortcuts.some((x) => x.id === a.target) })),
       shortcuts: (c.shortcuts || []).map((x) => ({ id: x.id, name: x.label, kind: { 'builtin:keys': 'keys', 'builtin:text': 'text', 'builtin:macro': 'macro' }[x.cmd] || (String(x.cmd).startsWith('builtin:') ? 'shortcut' : 'app'), state: null, available: true })),
       profiles: (controls.profiles || []).map((x) => ({ id: x.id, name: x.label, kind: 'profile', state: null, available: true })),
-      micsToUnmute: portable ? 0 : deck.audio.devices.filter((d) => d.direction === 'input' && deckReopen.has(d.id)).length };
+      micsToUnmute: portable ? 0 : deck.audio.devices.filter((d) => d.direction === 'input' && deckReopen.has(d.id)).length,
+      equalizer: equalizerState() };
   }
   const deckLeases = new Map();
   // ControlDeck._micsToReopen (#645): the microphones panic or "Mics off" closed while they were open; a held
@@ -700,6 +719,17 @@
       }
       else if (a.kind === 'sound') { if (op === 'stop') delete actionState[id]; else actionState[id] = 'Playing'; }
     } else if (kind === 'sound-stop') { for (const a of c.controls?.actions || []) if ((!id || a.id === id) && actionState[a.id] === 'Playing') delete actionState[a.id]; }
+    else if (kind === 'equalizer') {
+      // value is the band's gain in tenths of a dB, like ControlDeck.Act
+      if (!equalizerState().available) return { ok: false, error: equalizerState().error };
+      // turning it off is always allowed; the rest needs the widget with its option, like the agent
+      if (op !== 'off' && !eqControl(c)) return { ok: false, error: "Allow the phone to control the equalizer in the Equalizer widget's settings first" };
+      // AudioEqualizer.Clamp: half-dB steps, a midpoint going to the even step like Math.Round
+      const halfEven = (x) => { const r = Math.round(x); return Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r; };
+      if (op === 'on') eq.enabled = true; else if (op === 'off') eq.enabled = false; else if (op === 'reset') eq.gains.fill(0);
+      else if (op === 'band' && +id >= 0 && +id < eq.gains.length && value != null && Math.abs(value) <= 120) eq.gains[+id] = halfEven(value / 5) * 0.5;
+      else return { ok: false, error: 'Unknown equalizer action' };
+    }
     else if (kind === 'power-arm' || kind === 'power') return { ok: false, error: 'Power controls are disabled in desktop settings' };
     else if (!['desktop', 'lock', 'monitor-off'].includes(kind)) return { ok: false, error: 'Unknown control' };
     return { ok: true };
@@ -739,13 +769,24 @@
       return json({ ok: true });
     }
     if (path === '/api/controls/spotify/state') return json(deckSpotify());
+    // Spotify library (#1283)
+    if (path === '/api/controls/spotify/library') {
+      const playlists = [['Desk focus', 'You'], ['Late night', 'You']].map(([name, artist], i) => ({ id: 'spotify:playlist:' + String(i).padStart(22, '0'), name, artist, image: null }));
+      if (q.get('view') === 'playlists') return json({ connected: true, items: playlists, more: false });
+      if (q.get('view') === 'liked' || playlists.some((p) => p.id === q.get('id'))) return json({ connected: true, items: TRACKS.map((_, i) => spotifyTrack(i)), more: false });
+      return json({ connected: false, error: 'That item is no longer available; refresh the list' });
+    }
     if (path.startsWith('/api/controls/spotify/action/') && method === 'POST') {
       const action = path.split('/').pop();
       if (action === 'play-queued') {
         const i = TRACKS.findIndex((_, n) => spotifyId(n) === q.get('id'));
         if (i < 0 || i === player.track) return json({ ok: false, error: 'That queue item is no longer available' });
         Object.assign(player, { track: i, posMs: 0, at: now(), playing: true });
-      } else if (action !== 'favorite' && action !== 'playlist') return json({ ok: false, error: 'Unknown Spotify control' });
+      } else if (action === 'play-track') {
+        const i = TRACKS.findIndex((_, n) => spotifyId(n) === q.get('id'));
+        if (i < 0) return json({ ok: false, error: 'That item is no longer available; refresh the list' });
+        Object.assign(player, { track: i, posMs: 0, at: now(), playing: true });
+      } else if (!['favorite', 'playlist', 'play-playlist'].includes(action)) return json({ ok: false, error: 'Unknown Spotify control' });
       return json({ ok: true });
     }
     if (path === '/api/controls/spotify/connect') return json({ error: 'Spotify sign-in needs the installed computer agent' }, 400);

@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "uk": {
     "strings": {
+      "s.ap.widgetSettingsTab": "Налаштування",
+      "s.ap.widgetAppearanceTab": "Вигляд",
+      "s.ap.useGlobalFill": "Використовувати глобальне заповнення віджетів",
+      "s.ap.controlColor": "Колір фону кнопок і списків",
+      "s.ap.controlFill": "Непрозорість фону кнопок і списків",
+      "s.ap.textColor": "Колір тексту",
+      "s.ap.elementColor": "Колір піктограм і вибраного контуру",
+      "s.ap.sliderColor": "Колір повзунка",
+      "s.ap.sliderFill": "Непрозорість заповнення повзунка",
+      "s.display.noShadows": "Вимкнути тіні",
+      "s.display.widgetFill": "Заповнення фону віджета",
       "s.llamaswap.title": "Статистика llama-swap",
       "s.llamaswap.hint": "Показує локальний LLM-роутер на віджето llama-swap: які моделі завантажено, поточні запити з їхнім часом, запити й токени за сьогодні, і швидкість генерації (вимкнено за замовчуванням). На телефон надсилаються лише лічильники, назви моделей, а також ідентифікатор і час кожного поточного запиту — ніколи промпти, запити чи відповіді. Також надсилаються версія маршрутизатора й час останнього запиту.",
       "s.llamaswap.url": "Адреса сервера (порожньо = вимкнено)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Показує нещодавні сеанси Mistral Vibe у віджеті Сеанси ШІ (типово вимкнено). Зберігаються лише метадані сеансів і лічильники токенів; запити, відповіді та аргументи інструментів ніколи не показуються, не зберігаються й не надсилаються.",
       "s.vibe.sessions": "Показувати сеанси Vibe",
       "s.vibe.shareSessionTitles": "Показувати назви сеансів Vibe на телефоні (Vibe пише назву для кожного сеансу)",
+      "s.vibe.approvalsHint": "Запити на підтвердження Mistral Vibe надходять на телефон через з'єднання замикання агента із локальним сервером. Вимкнено, доки ви не ввімкнете його тут. Діє та сама прив'язка до віджета, що й для інших підтверджень.",
+      "s.vibe.askOnPhone": "Запитати на телефоні для Vibe",
+      "s.vibe.timeout": "Секунди до того, як термінал перейме контроль",
+      "s.vibe.timeoutReinstall": "Ця зміна набуде чинності для нових запитів; існуючі запити використовують значення на момент їх появи.",
       "s.gentleShell.title": "Сеанси Gentle Shell",
       "s.gentleShell.hint": "Показує останні сеанси Gentle Shell у віджеті сеансів ШІ (вимкнено за замовчуванням). Gentle Shell використовує власну теку агента, тому його сеанси виводяться окремим рядком поруч із сеансами Pi. Зберігаються лише метадані сеансу та лічильники токенів; запити, відповіді та аргументи інструментів ніколи не показуються, не зберігаються й не надсилаються. (Один запис, якщо Pi вказує на ту саму папку.)",
       "s.gentleShell.sessions": "Показувати сеанси Gentle Shell",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "ПП {n}"
     },
     "catalog": {
+      "Equalizer": "Еквалайзер",
+      "Allow turning the equalizer on and changing it from the phone": "Дозволити вмикати та змінювати еквалайзер з телефона",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Десятисмуговий еквалайзер для всього, що відтворює цей комп'ютер (Linux з PipeWire).",
       "Swap": "Swap",
       "Swap used": "Використано swap",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ховати, коли немає недавніх сповіщень (сусідні віджети займуть її місце)"
     },
     "panel": {
+      "Equalizer": "Еквалайзер",
+      "Equalizer on": "Еквалайзер увімкнено",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Еквалайзер вимкнено",
+      "Turn on": "Увімкнути",
+      "Turn off": "Вимкнути",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Еквалайзеру потрібен PipeWire (pipewire, pw-cli, pw-dump і pactl)",
+      "The equalizer is available on Linux only": "Еквалайзер доступний лише в Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Немає swap",

@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "hi": {
     "strings": {
+      "s.ap.widgetSettingsTab": "सेटिंग्स",
+      "s.ap.widgetAppearanceTab": "रूप",
+      "s.ap.useGlobalFill": "वैश्विक विजेट भरण का उपयोग करें",
+      "s.ap.controlColor": "बटन और सूची का पृष्ठभूमि रंग",
+      "s.ap.controlFill": "बटन और सूची की पृष्ठभूमि अपारदर्शिता",
+      "s.ap.textColor": "टेक्स्ट रंग",
+      "s.ap.elementColor": "नियंत्रण आइकन और चयनित रूपरेखा का रंग",
+      "s.ap.sliderColor": "स्लाइडर रंग",
+      "s.ap.sliderFill": "स्लाइडर भरण अपारदर्शिता",
+      "s.display.noShadows": "छाया अक्षम करें",
+      "s.display.widgetFill": "विजेट पृष्ठभूमि भरण",
       "s.llamaswap.title": "llama-swap आँकड़े",
       "s.llamaswap.hint": "स्थानीय LLM रूटर को एक llama-swap विजेट पर दिखाएँ: कौन से मॉडल लोड हैं, अपनी अवधि के साथ चल रहे अनुरोध, आज के अनुरोध और टोकन, और जनरेशन गति (डिफ़ॉल्ट में बंद)। फ़ोन पर केवल काउंटर, मॉडल नाम और हर चलते अनुरोध का id और समय भेजे जाते हैं — कभी प्रॉम्प्ट, अनुरोध या उत्तर नहीं। राउटर का संस्करण और अंतिम अनुरोध का समय भी भेजा जाता है।",
       "s.llamaswap.url": "सर्वर पता (खाली = बंद)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "AI सत्र विजेट में हाल के Mistral Vibe सत्र दिखाता है (डिफ़ॉल्ट रूप से बंद)। केवल सत्रों का मेटाडेटा और टोकन गिनती रखी जाती है; प्रॉम्प्ट, जवाब और टूल के आर्गुमेंट कभी दिखाए, सहेजे या भेजे नहीं जाते।",
       "s.vibe.sessions": "Vibe सत्र दिखाएँ",
       "s.vibe.shareSessionTitles": "फ़ोन पर Vibe सत्र के शीर्षक दिखाएँ (Vibe हर सत्र के लिए एक शीर्षक लिखता है)",
+      "s.vibe.approvalsHint": "Mistral Vibe के approval प्रॉम्ट agent के loopback कनेक्शन (स्थानीय Vibe ऐप सर्वर) के ज़रिए फोन पर आते हैं। डिफ़ॉल्ट रूप से OFF — यहाँ ON करें। अन्य approvals की طرح per-widget gate भी लागू होता है।",
+      "s.vibe.askOnPhone": "फोन पर Vibe के लिए पूछें",
+      "s.vibe.timeout": "टर्मिनल लेने से पहले सेकंड",
+      "s.vibe.timeoutReinstall": "यह बदलाव नए प्रॉम्ट्स के लिए प्रभावी होगा; मौजूदा प्रॉम्ट उनके दिखाई देने के समय की वैल्यू का उपयोग करेंगे।",
       "s.gentleShell.title": "Gentle Shell सत्र",
       "s.gentleShell.hint": "AI सत्र विजेट पर हाल के Gentle Shell सत्र दिखाएँ (डिफ़ॉल्ट रूप से बंद)। Gentle Shell अपना agent फ़ोल्डर रखता है, इसलिए इसके सत्र Pi के सत्रों के बगल में अलग प्रविष्टि के रूप में दिखते हैं। केवल सत्र मेटाडेटा और टोकन गणना रखी जाती है; प्रॉम्प्ट, उत्तर और टूल आर्ग्युमेंट कभी दिखाए, सहेजे या भेजे नहीं जाते। (एक ही प्रविष्टि यदि Pi उसी फ़ोल्डर की ओर इंगित करता है।)",
       "s.gentleShell.sessions": "Gentle Shell सत्र दिखाएँ",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "DM {n}"
     },
     "catalog": {
+      "Equalizer": "इक्वलाइज़र",
+      "Allow turning the equalizer on and changing it from the phone": "फ़ोन से इक्वलाइज़र चालू करने और बदलने की अनुमति दें",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "इस कंप्यूटर पर चलने वाली हर आवाज़ के लिए दस-बैंड इक्वलाइज़र (PipeWire वाला Linux)।",
       "Swap": "स्वैप",
       "Swap used": "स्वैप उपयोग",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "कोई हालिया सूचना न होने पर छिपाएँ (पास के विजेट इसकी जगह ले लेंगे)"
     },
     "panel": {
+      "Equalizer": "इक्वलाइज़र",
+      "Equalizer on": "इक्वलाइज़र चालू",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "इक्वलाइज़र बंद",
+      "Turn on": "चालू करें",
+      "Turn off": "बंद करें",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "इक्वलाइज़र को PipeWire चाहिए (pipewire, pw-cli, pw-dump और pactl)",
+      "The equalizer is available on Linux only": "इक्वलाइज़र केवल Linux पर उपलब्ध है",
       "Swap": "स्वैप",
       "SWAP": "स्वैप",
       "No swap": "कोई स्वैप नहीं",

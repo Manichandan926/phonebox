@@ -923,6 +923,11 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
           <label class="check" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
         </div>
         <label class="check" style="margin-bottom:12px"><input type="checkbox" data-bind="display.eInk"> <span data-i18n="s.display.eInk">E-ink screen</span></label>
+        <label class="check" style="margin-bottom:12px"><input type="checkbox" data-bind="display.noShadows"> <span data-i18n="s.display.noShadows">Disable shadows</span></label>
+        <div class="field" style="max-width:420px">
+          <label for="widgetFill"><span data-i18n="s.display.widgetFill">Widget background fill</span> <output id="widgetFillValue" for="widgetFill">100%</output></label>
+          <input id="widgetFill" type="range" min="0" max="100" value="100" data-bind="display.widgetFill" data-type="int">
+        </div>
         <div class="field" style="max-width:640px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
           <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
             <img id="wallpaperPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:none">
@@ -996,6 +1001,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <label class="check"><input type="checkbox" data-bind="display.pixelShift"> <span data-i18n="s.oled.pixelShift">Move the panel by a few pixels every 2 minutes, and the night clock around the screen</span></label>
         <div class="field" style="max-width:420px;margin-top:8px"><label data-i18n="s.oled.idleDim">Dim the panel after (minutes without a touch, 0 = never)</label><input type="number" min="0" max="1440" data-bind="display.idleDimMin" data-type="int">
           <span class="hint" data-i18n="s.oled.idleDimHint">A touch brightens it again without pressing anything; so do a page switch, a notification and a permission prompt.</span></div>
+        <span class="hint" style="display:block;margin-top:6px" data-i18n="s.oled.perDeviceHint">Each device can override these (Settings › Phones).</span>
       </div>
 
       <div class="card" data-area="device">
@@ -1165,6 +1171,12 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <label class="check"><input type="checkbox" data-bind="opencode.shareSessionTitles"> <span data-i18n="s.opencode.shareSessionTitles">Show OpenCode session titles on the phone (OpenCode draws them from the conversation)</span></label>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="opencode.watchWsl"><span></span></label> <span data-i18n="s.opencode.watchWsl">Also watch OpenCode in WSL</span></div>
         <div class="field" style="max-width:260px"><label data-i18n="s.opencode.countdown">Seconds before Allow always can be pressed (0 = at once)</label><input type="number" min="0" max="60" data-bind="opencode.alwaysCountdownSec" data-type="int"></div>
+
+        <div class="row" style="margin:14px 0 8px"><b style="min-width:92px">Vibe</b></div>
+        <p class="hint" style="margin:-2px 0 12px" data-i18n="s.vibe.approvalsHint">Mistral Vibe permission prompts reach the phone through the agent's loopback connection to the local Vibe app server. Off until you turn it on here. The same per-widget gate as the other approvals applies.</p>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="vibe.phoneApprovals" aria-labelledby="vibeAskOnPhoneLabel"><span></span></label> <span id="vibeAskOnPhoneLabel" data-i18n="s.vibe.askOnPhone">Ask on the phone for Vibe</span></div>
+        <div class="field" style="max-width:260px"><label for="vibeTimeout" data-i18n="s.vibe.timeout">Seconds to answer before the terminal takes over</label><input id="vibeTimeout" type="number" min="10" max="3600" data-bind="vibe.timeoutSec" data-type="int"></div>
+        <p class="hint" style="margin:4px 0 0" data-i18n="s.vibe.timeoutReinstall">Changing this takes effect for new prompts; existing prompts use the value when they appeared.</p>
 
         <div class="row" style="margin:14px 0 8px"><b style="min-width:92px">Pi</b><button class="btn" id="piHookBtn" data-i18n="s.claude.installHook">Install hook</button><span class="hint" id="piHookState"></span></div>
         <p class="hint" style="margin:-2px 0 12px" data-i18n="s.pi.approvalsHint">Every bash, write and edit tool call reaches the phone, a read-only command like pwd included. With no phone, no answer, or PhoneBox closed, the call goes ahead as usual. Install hook writes a small Pi extension into each agent folder it finds; Remove hook deletes it.</p>
@@ -1338,6 +1350,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 <script src="../panel/locale-zz-klipper.js"></script>
 <script src="../panel/locale-zz-octoprint.js"></script>
 <script src="../panel/locale-zz-websites.js"></script>
+<script src="../panel/locale-zz-pagepicture.js"></script>
 <script src="../panel/locale-zz-changelog.js"></script>
 <script src="../panel/locale-zz-ghstars.js"></script>
 <script src="../panel/locale-zz-clipboard.js"></script>
@@ -1347,6 +1360,8 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 <script src="../panel/locale-zz-tones.js"></script>
 <script src="../panel/locale-zz-appupdate.js"></script>
 <script src="../panel/locale-zz-pet.js"></script>
+<script src="../panel/locale-zz-spotify.js"></script>
+<script src="../panel/locale-zz-phone-oled.js"></script>
 <script src="../panel/i18n.js"></script>
 <script src="../panel/appearance.js"></script>
 <script src="../panel/tones.js"></script>
@@ -1590,6 +1605,7 @@ const PRESETS = [
 
 let cfg = null;        // settings being edited
 let saved = '';        // last saved JSON (dirty check)
+const pagePics = new Map(); // page id -> { url, shown, refresh }: a page's own picture, for the preview and the thumbnail
 let cfgVersion = null; // version of the settings file this page loaded; a save over a newer one is refused
 let spotifyOpen = false; // the Spotify connection section stays open across the re-render a save does
 let selKey = 0;
@@ -1736,6 +1752,14 @@ const gridCols = () => editorScreen().cols;
 const gridRows = () => editorScreen().rows;
 let selPage = 0;
 let selWidget = -1;
+let widgetTab = 'settings';
+/** Switch the inspector's settings/appearance tab and keep focus on the selected tab. */
+function selectWidgetTab(tab) {
+  if (widgetTab === tab) return;
+  widgetTab = tab;
+  renderInspector();
+  $('widget-tab-' + tab)?.focus();
+}
 let activeStackSubIdx = -1;
 const widgetDef = (type) => catalog.widgets.find((w) => w.type === type) || { type, name: type, icon: '◻', options: [], minW: 1, minH: 1, w: 2, h: 2 };
 const curPage = () => cfg.pages[selPage];
@@ -2023,6 +2047,9 @@ function renderPageEditor() {
   const pbDim = pb?.dim ?? 45;
   const pbOutput = h('output', { style: { fontVariantNumeric: 'tabular-nums' } }, pbDim + '%');
   const pbRange = h('input', { type: 'range', min: 0, max: 90, step: 5, value: pbDim, 'aria-label': t('s.js.photoBgDim'), style: { flex: '1', minWidth: '120px' }, oninput: (e) => { p.photoBg.dim = Number(e.target.value); pbOutput.textContent = e.target.value + '%'; changed(); } });
+  const pbBlur = pb?.blur ?? 0;
+  const pbBlurOutput = h('output', { style: { fontVariantNumeric: 'tabular-nums' } }, pbBlur + ' px');
+  const pbBlurRange = h('input', { type: 'range', min: 0, max: 20, step: 1, value: pbBlur, 'aria-label': t('s.js.photoBgBlur'), style: { flex: '1', minWidth: '120px' }, oninput: (e) => { p.photoBg.blur = Number(e.target.value); pbBlurOutput.textContent = e.target.value + ' px'; changed(); } });
   $('peHead').replaceChildren(
     h('div', { class: 'card' },
       h('div', { class: 'row', style: { gap: '10px' } },
@@ -2055,10 +2082,19 @@ function renderPageEditor() {
       h('div', { class: 'row', style: { gap: '10px', alignItems: 'center', marginTop: '10px' } },
         h('label', { class: 'check', title: t('s.js.photoBgHint') }, h('label', { class: 'switch' },
           h('input', { type: 'checkbox', checked: pbEnabled, 'aria-label': t('s.js.photoBg'), onchange: (e) => {
-            p.photoBg = { enabled: e.target.checked, dim: pb?.dim ?? 45 };
+            p.photoBg = { enabled: e.target.checked, dim: pb?.dim ?? 45, blur: pb?.blur ?? 0, source: pb?.source === 'image' ? 'image' : 'photos' };
+            // the agent keeps a page picture's options while it is off, so they come back when it is turned on
             changed(); renderPageEditor();
           } }), h('span')), t('s.js.photoBg')),
-        ...(pbEnabled ? [h('span', { class: 'spacer' }), h('label', {}, t('s.js.photoBgDim')), pbRange, pbOutput] : []))));
+        ...(pbEnabled ? [h('span', { class: 'spacer' }), h('label', {}, t('s.js.photoBgDim')), pbRange, pbOutput] : [])),
+      ...(pbEnabled ? [
+        h('div', { class: 'row', style: { gap: '10px', alignItems: 'center', marginTop: '10px' } },
+          h('label', {}, t('s.js.photoBgSource')),
+          h('select', { 'aria-label': t('s.js.photoBgSource'), onchange: (e) => { p.photoBg.source = e.target.value; changed(); renderPageEditor(); } },
+            h('option', { value: 'photos', selected: pb.source !== 'image' }, t('s.js.photoBgPhotos')),
+            h('option', { value: 'image', selected: pb.source === 'image' }, t('s.js.photoBgImage'))),
+          h('span', { class: 'spacer' }), h('label', {}, t('s.js.photoBgBlur')), pbBlurRange, pbBlurOutput),
+        ...(pb.source === 'image' ? [pagePictureRow(p)] : [])] : [])));
   $('peHead').append(appearanceEditor(p, () => [cfg.display?.appearance], t('s.js.pageAppearance')));
   $('peRest').replaceChildren(
     h('p', { class: 'hint layout-hint', style: { margin: '6px 0 14px' } }, t('s.js.layoutHint')),
@@ -2115,6 +2151,14 @@ function sendPreview() {
   // the settings file has no wallpaper revision (the agent adds it for the phone): the preview gets the picture shown
   // here, so the darkening and blur being edited can be seen on it
   config.wallpaperRev = wallpaperShown;
+  // and each page's own picture the same way (the agent adds pictureRev for the phone)
+  const known = savedPageIds();
+  for (const page of config.pages || []) {
+    // a page's picture is fetched the first time the preview needs it; it calls back here when it arrives
+    if (page.photoBg?.source === 'image' && known.has(page.id) && pagePictureStale(page.id)) refreshPagePicture(page.id);
+    const shown = pagePics.get(page.id)?.shown;
+    if (shown) page.pictureRev = shown; else delete page.pictureRev;
+  }
   if (previewFrame && previewReady && stageMode === 'live')
     previewFrame.contentWindow.postMessage({ type: 'phonebox-preview', config, page: selPage }, location.origin);
   if (appearancePreviewFrame && appearancePreviewReady)
@@ -2423,10 +2467,25 @@ function renderInspector() {
           p.widgets.splice(selWidget, 1); tidyUpright(p); selWidget = -1; changed(); renderCanvas(); renderInspector();
         } }, t('s.js.remove')))),
     h('p', { class: 'hint', style: { margin: '0 0 12px' } }, d.desc),
-    ...d.options.filter((o) => optionShown(w, d, o)).flatMap((o) => [...(o.section ? [h('h4', { class: 'opt-section' }, o.section)] : []), optionField(w, o)]),
-    appearanceEditor(w, () => [cfg.display?.appearance, p.appearance], t('s.js.widgetAppearance'), true),
-    h('div', { class: 'row', style: { gap: '8px' } }, num('x', t('s.js.col'), 0, gridCols() - 1), num('y', t('s.js.row'), 0, gridRows() - 1),
-      num('w', t('s.js.width'), d.minW, gridCols()), num('h', t('s.js.height'), d.minH, gridRows())));
+    h('div', { class: 'row', role: 'tablist', 'aria-label': t('s.js.widget'), style: { gap: '6px', marginBottom: '12px' } },
+      ...[['settings', t('s.ap.widgetSettingsTab')], ['appearance', t('s.ap.widgetAppearanceTab')]].map(([tab, title]) =>
+        h('button', { type: 'button', role: 'tab', class: 'btn sm' + (widgetTab === tab ? ' primary' : ''),
+          id: 'widget-tab-' + tab, 'aria-selected': String(widgetTab === tab), 'aria-controls': 'widget-panel-' + tab,
+          tabindex: widgetTab === tab ? '0' : '-1',
+          onclick: () => selectWidgetTab(tab),
+          onkeydown: (e) => {
+            const tabs = ['settings', 'appearance'], at = tabs.indexOf(tab);
+            const next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? tabs[(at + 1) % tabs.length]
+              : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? tabs[(at - 1 + tabs.length) % tabs.length]
+              : e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : null;
+            if (next) { e.preventDefault(); selectWidgetTab(next); }
+          } }, title))),
+    h('div', { role: 'tabpanel', id: 'widget-panel-' + widgetTab, 'aria-labelledby': 'widget-tab-' + widgetTab },
+      ...(widgetTab === 'appearance'
+        ? [appearanceEditor(w, () => [cfg.display?.appearance, p.appearance], t('s.js.widgetAppearance'), true)]
+        : [...d.options.filter((o) => optionShown(w, d, o)).flatMap((o) => [...(o.section ? [h('h4', { class: 'opt-section' }, o.section)] : []), optionField(w, o)]),
+          h('div', { class: 'row', style: { gap: '8px' } }, num('x', t('s.js.col'), 0, gridCols() - 1), num('y', t('s.js.row'), 0, gridRows() - 1),
+            num('w', t('s.js.width'), d.minW, gridCols()), num('h', t('s.js.height'), d.minH, gridRows()))])))
 }
 
 function renderStackWidgetsOption(w, o) {
@@ -3162,12 +3221,13 @@ function renderPhones() {
   const ago = (ms) => { if (!ms) return tc('not seen since the agent started'); const s = (Date.now() - ms) / 1000; return s < 15 ? tc('connected now') : s < 3600 ? tcv('seen {n} min ago', { n: Math.round(s / 60) }) : tcv('seen {n} h ago', { n: Math.round(s / 3600) }); };
   const list = phonesSeen.length ? phonesSeen : [];
   if (!list.length) { $('phoneList').replaceChildren(h('p', { class: 'hint', 'data-i18n': 's.phones.empty' }, t('s.phones.empty'))); return; }
-  const entry = (id) => { let e = cfg.phones.find((x) => x.id === id); if (!e) { e = { id, name: '', pages: null, homePage: null }; cfg.phones.push(e); } return e; };
-  $('phoneList').replaceChildren(...list.map((ph) => {
+  const entry = (id) => { let e = cfg.phones.find((x) => x.id === id); if (!e) { e = { id, name: '', pages: null, homePage: null, idleDimMin: null, pixelShift: null }; cfg.phones.push(e); } return e; };
+  $('phoneList').replaceChildren(...list.map((ph, idx) => {
     const conf = cfg.phones.find((x) => x.id === ph.id);
     const chosen = conf?.pages || null;
     const all = !chosen?.length;
     const wvMajor = ph.webView ? ph.webView.split('/')[1]?.split(/[.-]/)[0] : '';
+    const fid = (name) => `phone-${idx}-${String(ph.id).replace(/[^a-zA-Z0-9_-]/g, '_')}-${name}`;
     return h('div', { class: 'phone-row' },
       h('div', { class: 'row' },
         h('input', { type: 'text', value: conf?.name || '', placeholder: ph.model || 'Phone', style: { maxWidth: '220px' }, oninput: (e) => { entry(ph.id).name = e.target.value; changed(); } }),
@@ -3187,13 +3247,41 @@ function renderPhones() {
           // the list was rebuilt: keep the keyboard on the box just changed
           [...$('phoneList').querySelectorAll('input[data-page]')].find((x) => x.dataset.phone === ph.id && x.dataset.page === p.id)?.focus();
         } }), rich(`${p.icon || ''} ${p.title}`.trim())))),
-      // this device's own home page: empty follows the global one (Pages › page switching)
-      h('div', { class: 'field', style: { maxWidth: '260px', marginTop: '8px' } },
-        h('label', {}, t('s.pageSwitch.homePage')),
-        h('select', { onchange: (e) => { entry(ph.id).homePage = e.target.value || null; changed(); } },
-          h('option', { value: '' }, t('s.phones.homeDefault')),
-          ...cfg.pages.filter((p) => p.id && (all || chosen.includes(p.id))).map((p) =>
-            h('option', { value: p.id, selected: p.id === conf?.homePage }, plain(`${p.icon || ''} ${p.title}`))))));
+      // per-device overrides: empty follows the global setting (Pages › page switching / Screen protection)
+      h('div', { class: 'row', style: { flexWrap: 'wrap', gap: '12px', marginTop: '8px', alignItems: 'flex-start' } },
+        h('div', { class: 'field', style: { flex: '1 1 200px', maxWidth: '260px' } },
+          h('label', { for: fid('homePage') }, t('s.pageSwitch.homePage')),
+          h('select', { id: fid('homePage'), 'data-field': 'homePage', onchange: (e) => { entry(ph.id).homePage = e.target.value || null; changed(); } },
+            h('option', { value: '' }, t('s.phones.homeDefault')),
+            ...cfg.pages.filter((p) => p.id && (all || chosen.includes(p.id))).map((p) =>
+              h('option', { value: p.id, selected: p.id === conf?.homePage }, plain(`${p.icon || ''} ${p.title}`))))),
+        h('div', { class: 'field', style: { flex: '1 1 180px', maxWidth: '240px' } },
+          h('label', { for: fid('idleDimMin') }, t('s.phones.idleDim')),
+          h('input', {
+            id: fid('idleDimMin'), type: 'number', min: '0', max: '1440', 'data-field': 'idleDimMin',
+            value: conf?.idleDimMin ?? '', placeholder: t('s.phones.homeDefault'),
+            oninput: (e) => {
+              const raw = e.target.value.trim();
+              if (raw === '') { entry(ph.id).idleDimMin = null; changed(); return; }
+              const n = Number(raw);
+              if (Number.isFinite(n)) { entry(ph.id).idleDimMin = Math.max(0, Math.min(1440, Math.trunc(n))); changed(); }
+            },
+          }),
+          h('span', { class: 'hint' }, t('s.phones.idleDimHint'))),
+        h('div', { class: 'field', style: { flex: '1 1 160px', maxWidth: '220px' } },
+          h('label', { for: fid('pixelShift') }, t('s.phones.pixelShift')),
+          h('select', {
+            id: fid('pixelShift'),
+            'data-field': 'pixelShift',
+            onchange: (e) => {
+              const v = e.target.value;
+              entry(ph.id).pixelShift = v === 'true' ? true : v === 'false' ? false : null;
+              changed();
+            },
+          },
+            h('option', { value: '', selected: conf?.pixelShift == null }, t('s.phones.homeDefault')),
+            h('option', { value: 'true', selected: conf?.pixelShift === true }, t('s.phones.on')),
+            h('option', { value: 'false', selected: conf?.pixelShift === false }, t('s.phones.off'))))));
   }));
 }
 
@@ -4913,10 +5001,18 @@ function renderControlSettings() {
       if(slot)slot.replaceChildren(h('a',{href:j.url,target:'_blank',rel:'noopener'},t('s.cd.continueSpotify')));
     }),btn(t('s.cd.checkConn'),async()=>{const j=await request('spotify/state','GET');
       // "Connect Spotify in desktop settings" is the phone's wording; here it just means not connected yet
-      $('spotifyResult').textContent=j.connected?t('s.cd.connected'):(!j.error || j.error === 'Connect Spotify in desktop settings')?t('s.cd.notConnected'):j.error;}),
+      $('spotifyResult').textContent=j.connected?t('s.cd.connected'):(!j.error || j.error === 'Connect Spotify in desktop settings')?t('s.cd.notConnected'):j.error;
+      $('spotifyLibraryNote').hidden=!j.libraryReconnect;}),
     btn(t('s.cd.disconnect'),async()=>{await request('spotify/disconnect');$('spotifyResult').textContent=t('s.cd.disconnected');}),
-    h('p',{class:'hint',id:'spotifyResult','aria-live':'polite'}));
+    h('p',{class:'hint',id:'spotifyResult','aria-live':'polite'}),
+    // library widget needs a reconnect (#1283)
+    h('p',{class:'hint',id:'spotifyLibraryNote',hidden:true},t('s.cd.spotifyLibraryReconnect')));
   root.append(spotify);
+  // Smart Stack children count too, like the agent's Widgets(enabledPagesOnly)
+  const kids=w=>{ if(w.type!=='stack') return []; let a=w.options?.widgets; if(typeof a==='string') try{ a=JSON.parse(a); }catch(e){ a=[]; }
+    return Array.isArray(a)?a.filter(x=>x && x.enabled!==false && x.active!==false):[]; };
+  if(cfg.pages?.some(p=>p.enabled!==false && (p.widgets||[]).some(w=>w.type==='spotify-library' || kids(w).some(x=>x.type==='spotify-library'))))
+    fetch('/api/controls/spotify/state').then(r=>r.ok?r.json():null).then(j=>{const n=$('spotifyLibraryNote');if(n&&j?.libraryReconnect){n.hidden=false;spotify.open=true;}}).catch(()=>{});
   // Plex: the server address and token stay on this computer; the token goes to the server only, never to the player
   const plexStatus=h('p',{class:'hint'});
   // The connection key is read from the current config (cfg, not the captured c), so Apply JSON counts as a change.
@@ -5184,6 +5280,7 @@ function renderControlSettings() {
 
 function appearanceEditor(owner, parents, label, widget = false) {
   const root = h('details', { 'aria-label': label, class: 'appearance-editor', style: { marginTop: '12px' } });
+  if (widget) root.open = true;
   const effective = () => PhoneBoxAppearance.resolve(...parents(), owner.appearance);
   const update = () => { changed(); renderCanvas(); };
   const set = (key, value) => {
@@ -5195,8 +5292,7 @@ function appearanceEditor(owner, parents, label, widget = false) {
   const render = () => {
     const current = effective();
     const style = h('select', { 'aria-label': t('s.ap.surface'), onchange: e => {
-      if (e.target.value) owner.appearance = { style: e.target.value }; else delete owner.appearance;
-      update(); render();
+      set('style', e.target.value || null); render();
     } }, ...[['', 'Inherit / current look'], ['default', 'Original appearance'], ['cards', 'Rounded cards'], ['flat', 'Flat surfaces'], ['borderless', 'Content only'], ['seamless', 'Seamless panel'], ['glass', 'Glass']]
       .map(([value, text]) => h('option', { value, selected: (owner.appearance?.style || '') === value }, tl(text))));
     const fields = [h('div', { class: 'field' }, h('label', {}, t('s.ap.surface')), style)];
@@ -5223,6 +5319,46 @@ function appearanceEditor(owner, parents, label, widget = false) {
     if (!widget) numeric('gap', t('s.ap.gap'), 24, 8);
     numeric('padding', t('s.ap.padding'), 24, 12);
     if (!widget) numeric('pagePadding', t('s.ap.pagePadding'), 32, 14);
+    // The PR's widget appearance controls: colours and fills, plus the per-widget fill override.
+    const own = owner.appearance || {};
+    const themeColor = cfg.display?.theme === 'white' ? '#000000' : '#ffffff';
+    const reset = (key, title) => h('button', { type: 'button', class: 'btn sm',
+      'aria-label': t('s.ap.inherit') + ' · ' + title, onclick: () => { set(key, null); render(); } }, t('s.ap.inherit'));
+    const range = (key, title, value, options = {}) => {
+      const output = h('output', {}, value + '%');
+      const input = h('input', { type: 'range', min: 0, max: 100, value,
+        disabled: !!options.disabled, 'aria-label': title });
+      input.oninput = () => { set(key, Number(input.value)); output.textContent = input.value + '%'; };
+      return h('div', { class: 'field' }, h('label', {}, title),
+        h('div', { class: 'row', style: { gap: '8px' } }, input, output, ...(options.reset ? [reset(key, title)] : [])));
+    };
+    const color = (key, title) => {
+      const input = h('input', { type: 'color', value: current[key] ?? themeColor, 'aria-label': title,
+        style: { width: '56px', height: '34px', padding: '2px' } });
+      input.oninput = () => set(key, input.value);
+      input.onchange = input.oninput;
+      return h('div', { class: 'field' }, h('label', {}, title),
+        h('div', { class: 'row', style: { gap: '8px' } }, input, reset(key, title)));
+    };
+    if (widget) {
+      const globalFill = cfg.display?.widgetFill ?? 100;
+      const useGlobal = own.useGlobalFill !== false;
+      const global = h('input', { type: 'checkbox', checked: useGlobal, onchange: e => {
+        if (!e.target.checked && own.widgetFill == null)
+          owner.appearance = { ...owner.appearance, widgetFill: globalFill };
+        set('useGlobalFill', e.target.checked ? null : false);
+        render();
+      } });
+      fields.push(h('label', { class: 'check' }, global, t('s.ap.useGlobalFill')),
+        range('widgetFill', t('s.display.widgetFill'), useGlobal ? globalFill : own.widgetFill ?? globalFill, { disabled: useGlobal }));
+    }
+    fields.push(
+      color('textColor', t('s.ap.textColor')),
+      color('elementColor', t('s.ap.elementColor')),
+      color('controlColor', t('s.ap.controlColor')),
+      range('controlFill', t('s.ap.controlFill'), current.controlFill ?? 12, { reset: true }),
+      color('sliderColor', t('s.ap.sliderColor')),
+      range('sliderFill', t('s.ap.sliderFill'), current.sliderFill ?? 12, { reset: true }));
     const on = window.PhoneBoxI18n?.tp('On') ?? 'On';
     const off = window.PhoneBoxI18n?.tp('Off') ?? 'Off';
     for (const [key, title] of [['border', t('s.ap.border')], ['shadow', t('s.ap.shadow')]]) {
@@ -5241,7 +5377,6 @@ function appearanceEditor(owner, parents, label, widget = false) {
   };
   render(); return root;
 }
-
 function fitAppearancePreview() {
   if (appearancePreviewFrame)
     fitPreviewFrame(appearancePreviewFrame.parentElement, appearancePreviewFrame, previewViewport(EDITOR_SCREENS.phone));
@@ -5364,7 +5499,8 @@ function bindForm() {
     if (el.type === 'checkbox') el.checked = !!v;
     else if (type === 'device-serials' || type === 'stock-symbols') el.value = (Array.isArray(v) ? v : []).join('\n');
     else if (type === 'hour12') el.value = v === true || v === 'true' ? 'true' : v === 'auto' ? 'auto' : 'false';
-    else el.value = v ?? '';
+    else el.value = v ?? (p === 'display.widgetFill' ? 100 : '');
+    if (p === 'display.widgetFill') $('widgetFillValue').textContent = el.value + '%';
     el.oninput = el.onchange = () => {
       let val = el.type === 'checkbox' ? el.checked : el.value;
       if (type === 'num') val = parseFloat(val);
@@ -5375,6 +5511,7 @@ function bindForm() {
       if (type === 'hour12') val = val === 'true' ? true : val === 'auto' ? 'auto' : false;
       if (p === 'adbPath' && val === '') val = null;
       setPath(cfg, p, val);
+      if (p === 'display.widgetFill') $('widgetFillValue').textContent = val + '%';
       if (p === 'libreHardwareMonitorPort') renderLhmSetup();
       $('nbv').textContent = Math.round(cfg.night.brightness * 100) + '%';
       if (p === 'charge.method') renderCharge();
@@ -5570,7 +5707,7 @@ function fillDefaults() {
   cfg.workBuddy = { sessions: false, phoneApprovals: false, onlyWhenAway: false, timeoutSec: 90, alwaysAllow: false, alwaysCountdownSec: 10, showProgress: false, shareSessionTitles: false, progressDetail: 'off', showUsage: false, ...cfg.workBuddy };
   // Pi and Gentle Shell ask through the same hook; the switches are what tells the two prompts apart
   cfg.pi = { sessions: false, shareSessionTitles: false, phoneApprovals: false, ...cfg.pi };
-  cfg.vibe = { sessions: false, shareSessionTitles: false, ...cfg.vibe };
+  cfg.vibe = { sessions: false, shareSessionTitles: false, phoneApprovals: false, timeoutSec: 90, ...cfg.vibe };
   cfg.gentleShell = { sessions: false, shareSessionTitles: false, phoneApprovals: false, ...cfg.gentleShell };
 }
 
@@ -5587,6 +5724,7 @@ async function load({ keepView = false } = {}) {
   if (window.PhoneBoxI18n) applyLanguageUi(cfg.display?.language || 'auto');
   else localizeCatalog();
   forgetDeckPics(); // the settings were just re-read: an icon may have been uploaded or removed elsewhere
+  forgetPagePics(); // and so may a page's own picture
   renderPages(); renderDeck(); renderRules(); renderCalendars(); renderFeeds(); renderCameras(); renderConsole(); renderNetAdapters(); renderCharge(); bindForm();
   // the editors fill in the sections and fields they own (feeds, cameras, an action's "enabled", ...), so the
   // baseline is taken after they ran: otherwise a freshly loaded page already counts as unsaved, and Revert can never
@@ -5888,6 +6026,93 @@ async function sendWallpaper(method, body, type) {
   } catch (err) { toast(err.message, true); }
   refreshWallpaper();
 }
+
+// ---------------------------------------------------------------- a page's own picture (Settings › Pages)
+// The photo background's "A picture for this page": uploaded and removed on its own like the wallpaper, under
+// /api/settings/wallpaper?page=<id>, for a page that was saved once (the agent knows it by its id).
+function forgetPagePics() {
+  for (const entry of pagePics.values()) { entry.refresh++; if (entry.url) URL.revokeObjectURL(entry.url); }
+  pagePics.clear();
+}
+// whether a page's picture should be (read again): never read, or the last read failed a while ago
+function pagePictureStale(id) {
+  const entry = pagePics.get(id);
+  return !entry || (entry.failedAt > 0 && Date.now() - entry.failedAt > 5000);
+}
+function savedPageIds() {
+  try { return new Set((JSON.parse(saved || '{}').pages || []).map((p) => p.id)); } catch (_) { return new Set(); }
+}
+async function refreshPagePicture(id) {
+  const entry = pagePics.get(id) || { refresh: 0 };
+  pagePics.set(id, entry);
+  const mine = ++entry.refresh;
+  // a 404 means no picture; anything else that fails (the agent restarting, a network error) keeps what is shown and
+  // is tried again a few seconds later, so the thumbnail, Remove and the preview come back without a reload
+  let url = null, failed = false;
+  try {
+    const res = await fetch('/api/wallpaper?page=' + encodeURIComponent(id) + '&v=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) url = URL.createObjectURL(await res.blob());
+    else if (res.status !== 404) failed = true;
+  } catch (_) { failed = true; }
+  if (mine !== entry.refresh) { if (url) URL.revokeObjectURL(url); return; }
+  entry.failedAt = failed ? Date.now() : 0;
+  if (failed) {
+    setTimeout(() => {
+      const wanted = cfg?.pages?.some((x) => x.id === id && x.photoBg?.source === 'image');
+      if (wanted && pagePics.get(id) === entry && pagePictureStale(id)) refreshPagePicture(id);
+    }, 5500);
+    return;
+  }
+  if (entry.url) URL.revokeObjectURL(entry.url);
+  entry.url = url;
+  entry.shown = url ? 'settings-' + mine : null; // a new address for each picture, which the agent never caches
+  // only the picture's row is redrawn, so a slider being dragged next to it is left alone
+  const row = $('pagePicRow');
+  if (row && curPage()?.id === id) row.replaceWith(pagePictureRow(curPage()));
+  queuePreview();
+}
+function pagePictureRow(p) {
+  const known = p.id && savedPageIds().has(p.id);
+  if (!known) return h('p', { id: 'pagePicRow', class: 'hint', style: { margin: '8px 0 0' } }, t('s.js.photoBgSaveFirst'));
+  const entry = pagePics.get(p.id);
+  if (pagePictureStale(p.id)) refreshPagePicture(p.id);
+  const file = h('input', { type: 'file', accept: '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp', style: { display: 'none' }, onchange: (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (f) sendPagePicture(p.id, 'POST', f, f.type);
+  } });
+  return h('div', { id: 'pagePicRow' },
+    h('div', { class: 'row', style: { gap: '10px', alignItems: 'center', marginTop: '10px' } },
+      entry?.url ? h('img', { src: entry.url, alt: '', style: { width: '96px', height: '54px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--line)' } }) : null,
+      file,
+      h('button', { class: 'btn sm', type: 'button', onclick: () => file.click() }, t('s.display.wallpaperUpload')),
+      entry?.url ? h('button', { class: 'btn sm', type: 'button', onclick: () => sendPagePicture(p.id, 'DELETE') }, t('s.k.remove')) : null),
+    h('p', { class: 'hint', style: { margin: '6px 0 0' } }, t('s.js.photoBgImageHint')));
+}
+async function sendPagePicture(id, method, body, type) {
+  const headers = {};
+  if (type) headers['Content-Type'] = type;
+  if (cfgVersion) headers['X-Config-Version'] = cfgVersion;
+  try {
+    const res = await fetch('/api/settings/wallpaper?page=' + encodeURIComponent(id), { method, headers, body });
+    const j = await res.json().catch(() => ({}));
+    if (j.version) cfgVersion = j.version; // first, as for the wallpaper: a failed removal can still move the version
+    if (!res.ok) throw new Error(j.error || t('s.k.uploadFailed'));
+    const entry = pagePics.get(id);
+    if (method === 'DELETE' && entry) {
+      // gone now, whether or not the read below gets an answer; a read started before the removal is ignored
+      entry.refresh++;
+      if (entry.url) URL.revokeObjectURL(entry.url);
+      Object.assign(entry, { url: null, shown: null, failedAt: 0 });
+      const row = $('pagePicRow');
+      if (row && curPage()?.id === id) row.replaceWith(pagePictureRow(curPage()));
+      queuePreview();
+    }
+    toast(t(method === 'DELETE' ? 's.js.photoBgImageRemoved' : 's.js.photoBgImageSaved'));
+  } catch (err) { toast(err.message, true); }
+  refreshPagePicture(id);
+}
+
 $('wallpaperUpload').onclick = () => $('wallpaperFile').click();
 $('wallpaperFile').onchange = (e) => {
   const f = e.target.files[0];

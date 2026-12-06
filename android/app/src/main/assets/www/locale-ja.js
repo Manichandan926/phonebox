@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ja": {
     "strings": {
+      "s.ap.widgetSettingsTab": "設定",
+      "s.ap.widgetAppearanceTab": "外観",
+      "s.ap.useGlobalFill": "グローバルなウィジェットの塗りを使用",
+      "s.ap.controlColor": "ボタンとリストの背景色",
+      "s.ap.controlFill": "ボタンとリストの背景の不透明度",
+      "s.ap.textColor": "テキストの色",
+      "s.ap.elementColor": "コントロールのアイコンと選択枠の色",
+      "s.ap.sliderColor": "スライダーの色",
+      "s.ap.sliderFill": "スライダーの塗りの不透明度",
+      "s.display.noShadows": "影を無効にする",
+      "s.display.widgetFill": "ウィジェットの背景の塗り",
       "s.llamaswap.title": "llama-swap ステータス",
       "s.llamaswap.hint": "ローカル LLM ルーターを llama-swap ウィジェットに表示します：ロード済みのモデル、経過時間を付した実行中のリクエスト、本日のリクエスト数とトークン数、生成速度（デフォルトでは無効）。スマートフォンに送信されるのはカウント、モデル名、実行中リクエストの id と経過時間だけで、プロンプト・リクエスト・応答は送信されません。 ルーターのバージョンと最後のリクエストの時刻も送信されます。",
       "s.llamaswap.url": "サーバーアドレス（空欄で無効）",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "最近の Mistral Vibe のセッションを AI セッション ウィジェットに表示します（既定はオフ）。保持するのはセッションのメタデータとトークン数だけで、プロンプト、返答、ツールの引数は表示も保存も送信もしません。",
       "s.vibe.sessions": "Vibe のセッションを表示",
       "s.vibe.shareSessionTitles": "Vibe のセッションのタイトルをスマホに表示（Vibe が各セッションにタイトルを付ける）",
+      "s.vibe.approvalsHint": "Mistral Vibeの許可プロンプトは、エージェントのループバック接続を通じてローカルVibeアプリサーバー経由でスマホに届きます。ここで有効にするまでオフです。他の承認と同じウィジェット単位のゲートも適用されます。",
+      "s.vibe.askOnPhone": "電話でVibeを依頼",
+      "s.vibe.timeout": "ターミナルが引き継ぐ前の秒数",
+      "s.vibe.timeoutReinstall": "これは新しいプロンプトに有効になります。既存のプロンプトは表示されたときの値を使用します。",
       "s.gentleShell.title": "Gentle Shell のセッション",
       "s.gentleShell.hint": "AI セッションウィジェットに最近の Gentle Shell セッションを表示します（既定ではオフ）。Gentle Shell は独自の agent フォルダーを使うため、そのセッションは Pi のセッションとは別の項目として並びます。保存するのはセッションのメタデータとトークン数だけで、プロンプト、応答、ツールの引数は表示も保存も送信もされません。（Pi が同じフォルダーを指している場合は 1 件のみ表示されます。）",
       "s.gentleShell.sessions": "Gentle Shell のセッションを表示",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "DM {n}"
     },
     "catalog": {
+      "Equalizer": "イコライザー",
+      "Allow turning the equalizer on and changing it from the phone": "スマートフォンからイコライザーをオンにして調整することを許可する",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "このコンピューターで再生されるすべての音に使える10バンドのイコライザー（PipeWire搭載のLinux）。",
       "Swap": "スワップ",
       "Swap used": "スワップ使用量",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "最近の通知がないときは隠す（隣のウィジェットがその場所を使います）"
     },
     "panel": {
+      "Equalizer": "イコライザー",
+      "Equalizer on": "イコライザー オン",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "イコライザー オフ",
+      "Turn on": "オンにする",
+      "Turn off": "オフにする",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "イコライザーにはPipeWireが必要です（pipewire、pw-cli、pw-dump、pactl）",
+      "The equalizer is available on Linux only": "イコライザーはLinuxでのみ利用できます",
       "Swap": "スワップ",
       "SWAP": "スワップ",
       "No swap": "スワップなし",

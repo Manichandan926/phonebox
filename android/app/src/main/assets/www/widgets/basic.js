@@ -112,7 +112,7 @@ W.forecast = {
 // so the pager scrolls and the press ends in a pointercancel). A mouse drags at once. A tap that does not move counts as
 // a press at that point. Once armed, the drag keeps the finger: the page does not scroll under it.
 const HOLD_MS = 300, HOLD_SLOP = 8;
-function holdDrag(el, { start, move, end, cancel }) {
+function holdDrag(el, { start, move, end, cancel, instant = false }) {
   let p = null; // { id, x, y, armed, timer } while pressed
   const drop = () => { if (p) clearTimeout(p.timer); p = null; };
   const arm = () => {
@@ -128,7 +128,7 @@ function holdDrag(el, { start, move, end, cancel }) {
     if (p?.armed) return; // a second finger leaves the first one's drag alone
     drop();
     p = { id: e.pointerId, x: e.clientX, y: e.clientY, armed: false, timer: 0 };
-    if (e.pointerType === 'mouse') arm(); else p.timer = setTimeout(arm, HOLD_MS);
+    if (instant || e.pointerType === 'mouse') arm(); else p.timer = setTimeout(arm, HOLD_MS);
   });
   el.addEventListener('pointermove', (e) => {
     if (!p || e.pointerId !== p.id) return;
@@ -250,8 +250,11 @@ W.media = {
       seekTimer = setTimeout(() => endScrub(true), 350); // a run of key presses seeks once
     });
     const paintVol = (v) => { vol.style.setProperty('--p', v + '%'); q('.vol-val').textContent = v; };
+    let volSend = null, prevVolSend = null;
     const cancelVolumeDrag = () => {
       clearTimeout(volTimer);
+      volSend = null;
+      if (prevVolSend) { const f = prevVolSend; prevVolSend = null; f(); }
       clearTimeout(volumeRelease);
       setVolDragging(vol, false);
     };
@@ -261,10 +264,13 @@ W.media = {
       paintVol(vol.value);
       clearTimeout(volTimer);
       const toPhone = !!media?.phone, level = vol.value; // bound to what the slider showed when it moved
-      volTimer = setTimeout(() => {
+      volSend = () => {
+        volSend = null;
         if (!!media?.phone !== toPhone) return; // the source changed meanwhile: this level was not meant for the other device
+        prevVolSend = null;
         if (toPhone) phoneVolume(Number(level)); else api('/volume?level=' + level, 'POST').catch(() => {});
-      }, 120);
+      };
+      volTimer = setTimeout(volSend, 120);
     });
     const releaseVolumeDrag = () => {
       clearTimeout(volumeRelease);
@@ -289,7 +295,8 @@ W.media = {
       vol.dispatchEvent(new Event('input', { bubbles: true }));
     };
     const dropVol = holdDrag(q('.vol-guard'), {
-      start: (x) => { if (vol.closest('.volume-unavailable')) return false; volAt(x); },
+      instant: true,
+      start: (x) => { if (vol.closest('.volume-unavailable')) return false; const pending = volSend; volAt(x); prevVolSend = pending; },
       move: volAt,
       end: () => vol.dispatchEvent(new Event('change', { bubbles: true })),
       cancel: cancelVolumeDrag,
@@ -898,8 +905,12 @@ W.sessions = {
           [tp('Hook'), wb == null ? null : wb.installed === true ? tp('installed') : wb.installed === false ? tp('not installed') : null],
           [tp('Agent setting'), wb == null ? null : wb.approvals === true ? tp('on') : wb.approvals === false ? tp('off') : null],
           // the agent's recent flag is only as fresh as the last frame: when the feed stops, the age
-          // keeps counting and passes the same 90 s window, so an old "recent" turns stale too
-          [tp('Last heartbeat'), beatAge == null ? null : s.recent === false || beatAge > 90 ? tp('stale') : tpv('{n}s ago', { n: beatAge })],
+          // keeps counting and passes the same 90 s window, so an old "recent" turns stale too.
+          // The flag rides the status files only (a transcript row has no process and no
+          // flag — its write time ages by itself and is the row's own clock), so a
+          // chat found only through its transcript never reads stale here either.
+          [tp('Last heartbeat'), beatAge == null ? null
+            : (s.pid != null && s.recent === false) || beatAge > 90 ? tp('stale') : tpv('{n}s ago', { n: beatAge })],
         ];
         box.replaceChildren(h('div', 'conv-h', tp('WorkBuddy check')), ...rows.map(([label, text]) => {
           const strong = h('strong', null, text ?? tp('unknown'));
@@ -1063,7 +1074,10 @@ W.sessions = {
           // and gets the badge, because the dot it shows is only as fresh as the feed. Other tools
           // (Claude, Codex…) send no such flag and never go stale — a since that records the last
           // status change grows on its own while a busy session keeps working.
-          const stale = s.tool === 'workbuddy' && s.recent === false;
+          // The flag rides the status files only: a row built from a transcript carries no process
+          // and no flag (its write time is the row's own clock), so a quiet chat never wears the
+          // badge a dead heartbeat earns.
+          const stale = s.tool === 'workbuddy' && s.pid != null && s.recent === false;
           // How far a WorkBuddy chat's own task list has got, keyed by the row's id. The agent sends an entry only
           // for a chat that has a list, so a row without one draws nothing rather than an empty "0/0" — a chat with
           // no plan is the ordinary case, not a state worth a line.

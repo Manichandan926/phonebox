@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "zh-Hant": {
     "strings": {
+      "s.ap.widgetSettingsTab": "設定",
+      "s.ap.widgetAppearanceTab": "外觀",
+      "s.ap.useGlobalFill": "使用全域小工具填色",
+      "s.ap.controlColor": "按鈕與清單背景色",
+      "s.ap.controlFill": "按鈕與清單背景不透明度",
+      "s.ap.textColor": "文字顏色",
+      "s.ap.elementColor": "控制項圖示與選取框線顏色",
+      "s.ap.sliderColor": "滑桿顏色",
+      "s.ap.sliderFill": "滑桿填色不透明度",
+      "s.display.noShadows": "停用陰影",
+      "s.display.widgetFill": "小工具背景填色",
       "s.llamaswap.title": "llama-swap 統計",
       "s.llamaswap.hint": "在 llama-swap 小工具上顯示本地 LLM 路由器：目前載入的模型、進行中的請求及其已用時間、今日的請求數和 token 數，以及生成速度（預設關閉）。只有計數器、模型名稱以及每個進行中請求的 id 和已用時間會傳送到手機——絕不傳送提示詞、請求或回應。 也會傳送路由器版本和最後一次請求的時間。",
       "s.llamaswap.url": "伺服器位址（留空 = 關閉）",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "在 AI 工作階段小工具中顯示最近的 Mistral Vibe 工作階段（預設關閉）。只保留工作階段中繼資料和權杖計數；提示、回覆和工具參數從不顯示、儲存或傳送。",
       "s.vibe.sessions": "顯示 Vibe 工作階段",
       "s.vibe.shareSessionTitles": "在手機上顯示 Vibe 工作階段標題（Vibe 為每個工作階段建立標題）",
+      "s.vibe.approvalsHint": "Mistral Vibe 的權限提示會透過代理程式與本機 Vibe 應用程式伺服器的回送連線傳送到手機。在此開啟前為關閉。與其他批准一樣，同樣受微件權限限制。",
+      "s.vibe.askOnPhone": "在手機上詢問 Vibe",
+      "s.vibe.timeout": "終端機接管前的秒數",
+      "s.vibe.timeoutReinstall": "此變更將對新的提示生效；現有的提示會使用顯示時的值。",
       "s.gentleShell.title": "Gentle Shell 工作階段",
       "s.gentleShell.hint": "在 AI 工作階段元件中顯示最近的 Gentle Shell 工作階段（預設關閉）。Gentle Shell 使用自己的 agent 資料夾，因此它的工作階段會以獨立項目顯示在 Pi 的工作階段旁邊。僅保留工作階段中繼資料與權杖計數；提示、回覆與工具引數永遠不會顯示、儲存或傳送。（若 Pi 指向同一資料夾，則只顯示一筆。）",
       "s.gentleShell.sessions": "顯示 Gentle Shell 工作階段",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "私訊 {n}"
     },
     "catalog": {
+      "Equalizer": "等化器",
+      "Allow turning the equalizer on and changing it from the phone": "允許從手機開啟並調整等化器",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "適用於這台電腦播放的所有聲音的十段等化器（Linux 搭配 PipeWire）。",
       "Swap": "交換空間",
       "Swap used": "已用交換空間",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "沒有近期提醒時隱藏（相鄰小工具會接手位置）"
     },
     "panel": {
+      "Equalizer": "等化器",
+      "Equalizer on": "等化器已開啟",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "等化器已關閉",
+      "Turn on": "開啟",
+      "Turn off": "關閉",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "等化器需要 PipeWire（pipewire、pw-cli、pw-dump 和 pactl）",
+      "The equalizer is available on Linux only": "等化器僅適用於 Linux",
       "Swap": "交換空間",
       "SWAP": "交換空間",
       "No swap": "無交換空間",

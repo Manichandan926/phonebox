@@ -142,6 +142,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Zeigt die letzten Mistral-Vibe-Sitzungen im Widget KI-Sitzungen (standardmäßig aus). Nur Sitzungs-Metadaten und Token-Zähler werden behalten; Prompts, Antworten und Tool-Argumente werden nie angezeigt, gespeichert oder gesendet.",
       "s.vibe.sessions": "Vibe-Sitzungen anzeigen",
       "s.vibe.shareSessionTitles": "Titel der Vibe-Sitzungen auf dem Handy zeigen (Vibe verfasst einen Titel für jede Sitzung)",
+      "s.vibe.approvalsHint": "Mistral Vibe-Bestätigungsaufforderungen erreichen das Telefon über die Loopback-Verbindung des Agents zum lokalen Vibe-Anwendungsserver. Aus, bis Sie es hier einschalten. Dieselbe Widget-Freigabe wie bei den anderen Genehmigungen gilt auch hier.",
+      "s.vibe.askOnPhone": "Auf dem Telefon für Vibe anfordern",
+      "s.vibe.timeout": "Sekunden, bevor das Terminal die Kontrolle übernimmt",
+      "s.vibe.timeoutReinstall": "Diese Änderung gilt für neue Prompts; bestehende Prompts verwenden den Wert zum Zeitpunkt ihres Erscheinens.",
       "s.gentleShell.title": "Gentle Shell-Sitzungen",
       "s.gentleShell.hint": "Zeigt aktuelle Sitzungen von Gentle Shell im Widget für KI-Sitzungen (standardmäßig aus). Gentle Shell nutzt einen eigenen Agent-Ordner, deshalb erscheinen seine Sitzungen als eigener Eintrag neben denen von Pi. Gespeichert werden nur Sitzungs-Metadaten und Token-Zähler; Eingaben, Antworten und Werkzeugargumente werden nie angezeigt, gespeichert oder gesendet. (Ein Eintrag, wenn Pi auf denselben Ordner zeigt.)",
       "s.gentleShell.sessions": "Gentle Shell-Sitzungen anzeigen",
@@ -630,6 +634,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "DN {n}"
     },
     "catalog": {
+      "Equalizer": "Equalizer",
+      "Allow turning the equalizer on and changing it from the phone": "Erlauben, den Equalizer vom Telefon aus einzuschalten und zu ändern",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Zehnband-Equalizer für alles, was dieser Computer wiedergibt (Linux mit PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap gebraucht",
       "1": "1",
@@ -1385,6 +1392,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ausblenden, wenn keine aktuellen Hinweise vorliegen (benachbarte Widgets übernehmen den Platz)"
     },
     "panel": {
+      "Equalizer": "Equalizer",
+      "Equalizer on": "Equalizer an",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Equalizer aus",
+      "Turn on": "Einschalten",
+      "Turn off": "Ausschalten",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Der Equalizer benötigt PipeWire (pipewire, pw-cli, pw-dump und pactl)",
+      "The equalizer is available on Linux only": "Der Equalizer ist nur unter Linux verfügbar",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Kein Swap",
@@ -1928,6 +1943,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Affiche les sessions Mistral Vibe récentes dans le widget Sessions IA (désactivé par défaut). Seules les métadonnées des sessions et les compteurs de jetons sont conservés ; les prompts, les réponses et les arguments des outils ne sont jamais affichés, stockés ni envoyés.",
       "s.vibe.sessions": "Afficher les sessions Vibe",
       "s.vibe.shareSessionTitles": "Afficher les titres des sessions Vibe sur le téléphone (Vibe écrit un titre pour chaque session)",
+      "s.vibe.approvalsHint": "Les invites de permission Mistral Vibe atteignent le téléphone via la connexion de boucle locale de l'agent au serveur d'application Vibe local. Éteint jusqu'à ce que vous l'activiez ici. La même restriction par widget que pour les autres approbations s'applique.",
+      "s.vibe.askOnPhone": "Demander sur le téléphone pour Vibe",
+      "s.vibe.timeout": "Secondes avant que le terminal ne prenne le relais",
+      "s.vibe.timeoutReinstall": "Ce changement prend effet pour les nouvelles invites ; les invites existantes utilisent la valeur lorsqu'elles sont apparues.",
       "s.gentleShell.title": "Sessions Gentle Shell",
       "s.gentleShell.hint": "Afficher les sessions récentes de Gentle Shell dans le widget des sessions d'IA (désactivé par défaut). Gentle Shell utilise son propre dossier d'agent, ses sessions apparaissent donc comme une entrée distincte à côté de celles de Pi. Seules les métadonnées de session et les compteurs de jetons sont conservés ; les invites, les réponses et les arguments d'outils ne sont jamais affichés, stockés ni envoyés. (Une seule entrée si Pi pointe vers le même dossier.)",
       "s.gentleShell.sessions": "Afficher les sessions Gentle Shell",
@@ -2416,6 +2435,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "MP {n}"
     },
     "catalog": {
+      "Equalizer": "Égaliseur",
+      "Allow turning the equalizer on and changing it from the phone": "Autoriser l'activation et la modification de l'égaliseur depuis le téléphone",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Égaliseur à dix bandes pour tout ce que cet ordinateur lit (Linux avec PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap utilisé",
       "1": "1",
@@ -3171,6 +3193,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Masquer lorsqu'il n'y a aucune notification récente (les widgets voisins prennent sa place)"
     },
     "panel": {
+      "Equalizer": "Égaliseur",
+      "Equalizer on": "Égaliseur activé",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Égaliseur désactivé",
+      "Turn on": "Activer",
+      "Turn off": "Désactiver",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "L'égaliseur nécessite PipeWire (pipewire, pw-cli, pw-dump et pactl)",
+      "The equalizer is available on Linux only": "L'égaliseur n'est disponible que sous Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Pas de swap",
@@ -3714,6 +3744,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Muestra las sesiones recientes de Mistral Vibe en el widget Sesiones de IA (desactivado por defecto). Solo se guardan los metadatos de las sesiones y los contadores de tokens; los prompts, las respuestas y los argumentos de herramientas nunca se muestran, se guardan ni se envían.",
       "s.vibe.sessions": "Mostrar sesiones de Vibe",
       "s.vibe.shareSessionTitles": "Mostrar los títulos de las sesiones de Vibe en el teléfono (Vibe escribe un título para cada sesión)",
+      "s.vibe.approvalsHint": "Las solicitudes de aprobación de Mistral Vibe llegan al teléfono a través de la conexión de bucle local del agente al servidor de aplicación Vibe local. Desactivado hasta que lo actives aquí. Se aplica la misma puerta por widget que en las demás aprobaciones.",
+      "s.vibe.askOnPhone": "Solicitar en el teléfono para Vibe",
+      "s.vibe.timeout": "Segundos antes de que el terminal se haga cargo",
+      "s.vibe.timeoutReinstall": "Este cambio surte efecto para las nuevas solicitudes; las solicitudes existentes utilizan el valor cuando aparecieron.",
       "s.gentleShell.title": "Sesiones de Gentle Shell",
       "s.gentleShell.hint": "Muestra las sesiones recientes de Gentle Shell en el widget de sesiones de IA (desactivado por defecto). Gentle Shell usa su propia carpeta de agente, así que sus sesiones aparecen como una entrada aparte junto a las de Pi. Solo se guardan los metadatos de la sesión y los contadores de tokens; los mensajes, las respuestas y los argumentos de las herramientas nunca se muestran, se almacenan ni se envían. (Una sola entrada si Pi apunta a esa misma carpeta.)",
       "s.gentleShell.sessions": "Mostrar sesiones de Gentle Shell",
@@ -4202,6 +4236,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "MD {n}"
     },
     "catalog": {
+      "Equalizer": "Ecualizador",
+      "Allow turning the equalizer on and changing it from the phone": "Permitir activar y cambiar el ecualizador desde el teléfono",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Ecualizador de diez bandas para todo lo que reproduce este ordenador (Linux con PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap usado",
       "1": "1",
@@ -4957,6 +4994,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ocultar cuando no haya avisos recientes (los widgets vecinos ocupan su lugar)"
     },
     "panel": {
+      "Equalizer": "Ecualizador",
+      "Equalizer on": "Ecualizador activado",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Ecualizador desactivado",
+      "Turn on": "Activar",
+      "Turn off": "Desactivar",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "El ecualizador necesita PipeWire (pipewire, pw-cli, pw-dump y pactl)",
+      "The equalizer is available on Linux only": "El ecualizador solo está disponible en Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Sin swap",
@@ -5500,6 +5545,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Mostra le sessioni recenti di Mistral Vibe nel widget Sessioni IA (disattivato per impostazione predefinita). Vengono conservati solo i metadati delle sessioni e i contatori dei token; prompt, risposte e argomenti degli strumenti non vengono mai mostrati, salvati o inviati.",
       "s.vibe.sessions": "Mostra le sessioni di Vibe",
       "s.vibe.shareSessionTitles": "Mostra i titoli delle sessioni Vibe sul telefono (Vibe scrive un titolo per ogni sessione)",
+      "s.vibe.approvalsHint": "Le richieste di approvazione Mistral Vibe raggiungono il telefono tramite la connessione loopback dell'agente al server dell'applicazione Vibe locale. Disattivato finché non lo attivi qui. Vale lo stesso gate per widget delle altre approvazioni.",
+      "s.vibe.askOnPhone": "Chiedi sul telefono per Vibe",
+      "s.vibe.timeout": "Secondi prima che il terminale prenda il controllo",
+      "s.vibe.timeoutReinstall": "Questa modifica ha effetto per i nuovi prompt; i prompt esistenti utilizzano il valore al momento della comparsa.",
       "s.gentleShell.title": "Sessioni di Gentle Shell",
       "s.gentleShell.hint": "Mostra le sessioni recenti di Gentle Shell nel widget delle sessioni IA (disattivato per impostazione predefinita). Gentle Shell usa una propria cartella agente, quindi le sue sessioni compaiono come voce separata accanto a quelle di Pi. Vengono conservati solo i metadati della sessione e i contatori dei token; prompt, risposte e argomenti degli strumenti non vengono mai mostrati, salvati o inviati. (Una sola voce se Pi punta alla stessa cartella.)",
       "s.gentleShell.sessions": "Mostra le sessioni di Gentle Shell",
@@ -5988,6 +6037,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "MD {n}"
     },
     "catalog": {
+      "Equalizer": "Equalizzatore",
+      "Allow turning the equalizer on and changing it from the phone": "Consenti di attivare e modificare l'equalizzatore dal telefono",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Equalizzatore a dieci bande per tutto ciò che questo computer riproduce (Linux con PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap usata",
       "1": "1",
@@ -6743,6 +6795,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Nascondi quando non ci sono notifiche recenti (i widget vicini occupano il suo spazio)"
     },
     "panel": {
+      "Equalizer": "Equalizzatore",
+      "Equalizer on": "Equalizzatore attivo",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Equalizzatore disattivato",
+      "Turn on": "Attiva",
+      "Turn off": "Disattiva",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "L'equalizzatore richiede PipeWire (pipewire, pw-cli, pw-dump e pactl)",
+      "The equalizer is available on Linux only": "L'equalizzatore è disponibile solo su Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Nessuno swap",
@@ -7286,6 +7346,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Mostra as sessões recentes do Mistral Vibe no widget Sessões de IA (desligado por predefinição). Só são guardados os metadados das sessões e os contadores de tokens; os prompts, as respostas e os argumentos das ferramentas nunca são mostrados, guardados ou enviados.",
       "s.vibe.sessions": "Mostrar sessões do Vibe",
       "s.vibe.shareSessionTitles": "Mostrar os títulos das sessões do Vibe no telemóvel (o Vibe escreve um título para cada sessão)",
+      "s.vibe.approvalsHint": "Os pedidos de aprovação Mistral Vibe chegam ao telefone através da ligação de loopback do agente ao servidor da aplicação Vibe local. Desativado até o ativar aqui. Aplica-se a mesma permissão por widget das outras aprovações.",
+      "s.vibe.askOnPhone": "Pedir no telemóvel para Vibe",
+      "s.vibe.timeout": "Segundos antes do terminal assumir o controlo",
+      "s.vibe.timeoutReinstall": "Esta alteração entra em vigor para os novos pedidos; os pedidos existentes usam o valor quando apareceram.",
       "s.gentleShell.title": "Sessões do Gentle Shell",
       "s.gentleShell.hint": "Mostra as sessões recentes do Gentle Shell no widget de sessões de IA (desativado por predefinição). O Gentle Shell usa uma pasta de agente própria, por isso as suas sessões aparecem como uma entrada separada ao lado das do Pi. Apenas os metadados da sessão e os contadores de tokens são guardados; prompts, respostas e argumentos de ferramentas nunca são mostrados, armazenados ou enviados. (Uma só entrada se o Pi apontar para essa mesma pasta.)",
       "s.gentleShell.sessions": "Mostrar sessões do Gentle Shell",
@@ -7774,6 +7838,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "MD {n}"
     },
     "catalog": {
+      "Equalizer": "Equalizador",
+      "Allow turning the equalizer on and changing it from the phone": "Permitir ligar e alterar o equalizador a partir do telemóvel",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Equalizador de dez bandas para tudo o que este computador reproduz (Linux com PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap usado",
       "1": "1",
@@ -8529,6 +8596,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ocultar quando não houver avisos recentes (os widgets vizinhos ocupam o seu lugar)"
     },
     "panel": {
+      "Equalizer": "Equalizador",
+      "Equalizer on": "Equalizador ligado",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Equalizador desligado",
+      "Turn on": "Ligar",
+      "Turn off": "Desligar",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "O equalizador precisa do PipeWire (pipewire, pw-cli, pw-dump e pactl)",
+      "The equalizer is available on Linux only": "O equalizador só está disponível no Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Sem swap",
@@ -9093,6 +9168,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.js.keepTwoRotation": "Mantenha pelo menos duas páginas na rotação"
     },
     "catalog": {
+      "Equalizer": "Equalizador",
+      "Allow turning the equalizer on and changing it from the phone": "Permitir ligar e alterar o equalizador pelo celular",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Equalizador de dez bandas para tudo o que este computador reproduz (Linux com PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap usado",
       "1": "1",
@@ -9122,6 +9200,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ocultar quando não houver avisos recentes (os widgets vizinhos ocupam o lugar)"
     },
     "panel": {
+      "Equalizer": "Equalizador",
+      "Equalizer on": "Equalizador ligado",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Equalizador desligado",
+      "Turn on": "Ligar",
+      "Turn off": "Desligar",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "O equalizador precisa do PipeWire (pipewire, pw-cli, pw-dump e pactl)",
+      "The equalizer is available on Linux only": "O equalizador só está disponível no Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Sem swap",
@@ -9347,6 +9433,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Toont recente Mistral Vibe-sessies in de widget AI-sessies (standaard uit). Alleen sessiemetadata en tokentellers worden bewaard; prompts, antwoorden en toolargumenten worden nooit getoond, opgeslagen of verstuurd.",
       "s.vibe.sessions": "Vibe-sessies tonen",
       "s.vibe.shareSessionTitles": "Titels van Vibe-sessies op de telefoon tonen (Vibe schrijft een titel voor elke sessie)",
+      "s.vibe.approvalsHint": "Mistral Vibe-verificatieprompts bereiken de telefoon via de loopback-verbinding van de agent naar de lokale Vibe-applicatieserver. Uitgeschakeld todat u het hier inschakelt. Dezelfde per-widget gate als bij de andere goedkeuringen geldt.",
+      "s.vibe.askOnPhone": "Vraag op de telefoon voor Vibe",
+      "s.vibe.timeout": "Seconden voordat de terminal het overneemt",
+      "s.vibe.timeoutReinstall": "Deze wijziging geldt voor nieuwe prompts; bestaande prompts gebruiken de waarde op het moment van verschijnen.",
       "s.gentleShell.title": "Gentle Shell-sessies",
       "s.gentleShell.hint": "Toon recente sessies van Gentle Shell in de widget voor AI-sessies (standaard uit). Gentle Shell gebruikt een eigen agentmap, daarom staan zijn sessies als aparte regel naast die van Pi. Alleen sessiemetagegevens en token-tellers worden bewaard; prompts, antwoorden en argumenten van hulpmiddelen worden nooit getoond, opgeslagen of verstuurd. (Eén vermelding als Pi naar dezelfde map wijst.)",
       "s.gentleShell.sessions": "Gentle Shell-sessies tonen",
@@ -9835,6 +9925,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "PB {n}"
     },
     "catalog": {
+      "Equalizer": "Equalizer",
+      "Allow turning the equalizer on and changing it from the phone": "Toestaan de equalizer vanaf de telefoon in te schakelen en te wijzigen",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Tienbands-equalizer voor alles wat deze computer afspeelt (Linux met PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap gebruikt",
       "1": "1",
@@ -10590,6 +10683,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Verbergen als er geen recente meldingen zijn (aangrenzende widgets nemen de ruimte in)"
     },
     "panel": {
+      "Equalizer": "Equalizer",
+      "Equalizer on": "Equalizer aan",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Equalizer uit",
+      "Turn on": "Inschakelen",
+      "Turn off": "Uitschakelen",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "De equalizer heeft PipeWire nodig (pipewire, pw-cli, pw-dump en pactl)",
+      "The equalizer is available on Linux only": "De equalizer is alleen beschikbaar op Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Geen swap",
@@ -11133,6 +11234,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Pokazuje ostatnie sesje Mistral Vibe w widżecie Sesje AI (domyślnie wyłączone). Przechowywane są tylko metadane sesji i liczniki tokenów; prompty, odpowiedzi i argumenty narzędzi nigdy nie są pokazywane, zapisywane ani wysyłane.",
       "s.vibe.sessions": "Pokazuj sesje Vibe",
       "s.vibe.shareSessionTitles": "Pokazuj tytuły sesji Vibe na telefonie (Vibe pisze tytuł dla każdej sesji)",
+      "s.vibe.approvalsHint": "Monity o zgodę Mistral Vibe docierają do telefonu przez połączenie zwrotne agenta z lokalnym serwerem aplikacji Vibe. Wyłączone, dopóki nie włączysz go tutaj. Obowiązuje to samo ograniczenie dla widgetu co przy innych aprobatach.",
+      "s.vibe.askOnPhone": "Zapytaj na telefonie o Vibe",
+      "s.vibe.timeout": "Sekundy przed przejęciem przez terminal",
+      "s.vibe.timeoutReinstall": "Ta zmiana obowiązuje dla nowych monitów; istniejące monity używają wartości z momentu ich pojawienia się.",
       "s.gentleShell.title": "Sesje Gentle Shell",
       "s.gentleShell.hint": "Pokazuje ostatnie sesje Gentle Shell w widżecie sesji AI (domyślnie wyłączone). Gentle Shell używa własnego folderu agenta, więc jego sesje są oddzielną pozycją obok sesji Pi. Zachowywane są tylko metadane sesji i liczniki tokenów; polecenia, odpowiedzi i argumenty narzędzi nigdy nie są wyświetlane, zapisywane ani wysyłane. (Jeden wpis, jeśli Pi wskazuje ten sam folder.)",
       "s.gentleShell.sessions": "Pokaż sesje Gentle Shell",
@@ -11621,6 +11726,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "PW {n}"
     },
     "catalog": {
+      "Equalizer": "Korektor graficzny",
+      "Allow turning the equalizer on and changing it from the phone": "Zezwalaj na włączanie i zmianę korektora z telefonu",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Dziesięciopasmowy korektor graficzny dla wszystkiego, co odtwarza ten komputer (Linux z PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap zajęty",
       "1": "1",
@@ -12376,6 +12484,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ukryj, gdy nie ma ostatnich powiadomień (sąsiednie widżety zajmą jego miejsce)"
     },
     "panel": {
+      "Equalizer": "Korektor graficzny",
+      "Equalizer on": "Korektor włączony",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Korektor wyłączony",
+      "Turn on": "Włącz",
+      "Turn off": "Wyłącz",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Korektor wymaga PipeWire (pipewire, pw-cli, pw-dump i pactl)",
+      "The equalizer is available on Linux only": "Korektor jest dostępny tylko w systemie Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Brak swapa",
@@ -12919,6 +13035,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Показывать недавние сеансы Mistral Vibe в виджете «Сеансы ИИ» (по умолчанию выключено). Сохраняются только метаданные сеансов и счётчики токенов; запросы, ответы и аргументы инструментов никогда не показываются, не хранятся и не отправляются.",
       "s.vibe.sessions": "Показывать сеансы Vibe",
       "s.vibe.shareSessionTitles": "Показывать названия сеансов Vibe на телефоне (Vibe пишет название для каждого сеанса)",
+      "s.vibe.approvalsHint": "Запросы на подтверждение Mistral Vibe поступают на телефон через соединение обратной связи агента с локальным сервером приложения Vibe. Отключено, пока вы не включите его здесь. Действует то же ограничение по виджету, что и для других подтверждений.",
+      "s.vibe.askOnPhone": "Спросить на телефоне для Vibe",
+      "s.vibe.timeout": "Секунды до того, как терминал возьмет на себя управление",
+      "s.vibe.timeoutReinstall": "Это изменение вступит в силу для новых запросов; существующие запросы используют значение на момент их появления.",
       "s.gentleShell.title": "Сеансы Gentle Shell",
       "s.gentleShell.hint": "Показывает последние сеансы Gentle Shell в виджете сеансов ИИ (по умолчанию выключено). Gentle Shell использует собственную папку агента, поэтому его сеансы выводятся отдельной строкой рядом с сеансами Pi. Сохраняются только метаданные сеанса и счётчики токенов; запросы, ответы и аргументы инструментов никогда не отображаются, не сохраняются и не отправляются. (Одна запись, если Pi указывает на ту же папку.)",
       "s.gentleShell.sessions": "Показывать сеансы Gentle Shell",
@@ -13407,6 +13527,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "ЛС {n}"
     },
     "catalog": {
+      "Equalizer": "Эквалайзер",
+      "Allow turning the equalizer on and changing it from the phone": "Разрешить включать и менять эквалайзер с телефона",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Десятиполосный эквалайзер для всего, что воспроизводит этот компьютер (Linux с PipeWire).",
       "Swap": "Swap",
       "Swap used": "Использовано swap",
       "1": "1",
@@ -14259,6 +14382,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Скрывать, когда нет недавних уведомлений (соседние виджеты займут его место)"
     },
     "panel": {
+      "Equalizer": "Эквалайзер",
+      "Equalizer on": "Эквалайзер включён",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Эквалайзер выключен",
+      "Turn on": "Включить",
+      "Turn off": "Выключить",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Эквалайзеру нужен PipeWire (pipewire, pw-cli, pw-dump и pactl)",
+      "The equalizer is available on Linux only": "Эквалайзер доступен только в Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Нет swap",
@@ -14836,6 +14967,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "Μήν. {n}"
     },
     "catalog": {
+      "Equalizer": "Ισοσταθμιστής",
+      "Allow turning the equalizer on and changing it from the phone": "Να επιτρέπεται η ενεργοποίηση και η αλλαγή του ισοσταθμιστή από το τηλέφωνο",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Ισοσταθμιστής δέκα ζωνών για ό,τι αναπαράγει αυτός ο υπολογιστής (Linux με PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap σε χρήση",
       "1": "1",
@@ -14868,6 +15002,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Απόκρυψη όταν δεν υπάρχουν πρόσφατες ειδοποιήσεις (τα διπλανά γραφικά παίρνουν τη θέση της)"
     },
     "panel": {
+      "Equalizer": "Ισοσταθμιστής",
+      "Equalizer on": "Ισοσταθμιστής ενεργός",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Ισοσταθμιστής ανενεργός",
+      "Turn on": "Ενεργοποίηση",
+      "Turn off": "Απενεργοποίηση",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Ο ισοσταθμιστής χρειάζεται το PipeWire (pipewire, pw-cli, pw-dump και pactl)",
+      "The equalizer is available on Linux only": "Ο ισοσταθμιστής είναι διαθέσιμος μόνο σε Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Χωρίς swap",
@@ -15422,6 +15564,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "TN {n}"
     },
     "catalog": {
+      "Equalizer": "Bộ cân bằng âm thanh",
+      "Allow turning the equalizer on and changing it from the phone": "Cho phép bật và thay đổi bộ cân bằng từ điện thoại",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Bộ cân bằng âm thanh mười băng tần cho mọi âm thanh máy tính này phát (Linux với PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap đã dùng",
       "1": "1",
@@ -15454,6 +15599,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Ẩn khi không có thông báo gần đây (các widget bên cạnh sẽ lấp chỗ trống)"
     },
     "panel": {
+      "Equalizer": "Bộ cân bằng âm thanh",
+      "Equalizer on": "Bộ cân bằng đang bật",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Bộ cân bằng đang tắt",
+      "Turn on": "Bật",
+      "Turn off": "Tắt",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Bộ cân bằng cần PipeWire (pipewire, pw-cli, pw-dump và pactl)",
+      "The equalizer is available on Linux only": "Bộ cân bằng chỉ có trên Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Không có swap",
@@ -15997,6 +16150,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "在 AI 会话小组件中显示最近的 Mistral Vibe 会话（默认关闭）。只保留会话元数据和令牌计数；提示词、回复和工具参数从不显示、存储或发送。",
       "s.vibe.sessions": "显示 Vibe 会话",
       "s.vibe.shareSessionTitles": "在手机上显示 Vibe 会话标题（Vibe 为每个会话创建一个标题）",
+      "s.vibe.approvalsHint": "Mistral Vibe 许可提示会通过代理的回环连接传送到本地 Vibe 应用程序服务器，然后在手机上显示。在此开启前保持关闭。与其他批准一样，同样受部件权限限制。",
+      "s.vibe.askOnPhone": "在手机上询问 Vibe",
+      "s.vibe.timeout": "终端接管前的秒数",
+      "s.vibe.timeoutReinstall": "此更改将对新的提示生效；现有的提示会使用显示时的值。",
       "s.gentleShell.title": "Gentle Shell 会话",
       "s.gentleShell.hint": "在 AI 会话小组件中显示最近的 Gentle Shell 会话（默认关闭）。Gentle Shell 使用自己的代理文件夹，因此它的会话会作为单独条目显示在 Pi 的会话旁边。仅保留会话元数据和令牌计数；提示、回复和工具参数永远不会显示、存储或发送。（若 Pi 指向同一文件夹，则只显示一条。）",
       "s.gentleShell.sessions": "显示 Gentle Shell 会话",
@@ -16530,6 +16687,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.stopListening": "停止收听"
     },
     "catalog": {
+      "Equalizer": "均衡器",
+      "Allow turning the equalizer on and changing it from the phone": "允许从手机开启和调整均衡器",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "适用于这台电脑播放的所有声音的十段均衡器（Linux + PipeWire）。",
       "Swap": "交换空间",
       "Swap used": "已用交换空间",
       "1": "1",
@@ -17381,6 +17541,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "We": "周三"
     },
     "panel": {
+      "Equalizer": "均衡器",
+      "Equalizer on": "均衡器已开启",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "均衡器已关闭",
+      "Turn on": "开启",
+      "Turn off": "关闭",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "均衡器需要 PipeWire（pipewire、pw-cli、pw-dump 和 pactl）",
+      "The equalizer is available on Linux only": "均衡器仅在 Linux 上可用",
       "Swap": "交换空间",
       "SWAP": "交换空间",
       "No swap": "无交换空间",

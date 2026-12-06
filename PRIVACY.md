@@ -15,6 +15,15 @@ Last updated: 2026-11-26 (PhoneBox 0.9.30).
   settings page in your browser; other requests get the settings without them. This is not a login: a program running on
   this computer can imitate the page (see [SECURITY.md](SECURITY.md)). Private addresses you enter (calendars, feeds,
   cameras with their passwords) and your shortcuts' commands are not left out.
+- **Wallpaper and page pictures**: the wallpaper (Settings › Display) and the pictures you choose for a page's photo
+  background (Settings › Pages, **A picture for this page**) are kept next to `config.json` (`wallpaper.<ext>` and
+  `page-pictures/<page id>.<ext>`) and sent only to your own phone over USB or the paired Wi-Fi link: the wallpaper
+  while it is set, and the pictures of all the pages that use one when the panel builds its pages (also pages that are
+  not on screen). They go to no online service or third party, and they are uploaded and removed only from the
+  settings page on this computer. A page's picture is deleted when the page is removed; one that can't be deleted at
+  once (a file held open by another program) is no longer sent, and the deletion is retried the next time that page's
+  picture is requested or the settings are saved. If even a marker for it can't be written, it is still not sent for the
+  rest of that run.
 - **Discord login**: if you use the Discord widget, `discord-token.json` next to `config.json` holds the access and
   refresh token Discord gave PhoneBox (on macOS and Linux readable only by your user).
 - **MQTT broker login**: the address, user name and password you enter in **Settings › General › MQTT** are stored in
@@ -196,6 +205,7 @@ Last updated: 2026-11-26 (PhoneBox 0.9.30).
   PhoneBox writes no file from this and keeps no history of it; its own log records the approval's id, the tool, the
   project and the answer it gave, never the command, the path or the content. *Remove hook* deletes the file; a Pi or
   Gentle Shell session that already loaded the hook keeps sending until it runs `/reload` or restarts.
+- **Vibe permission prompts** (off by default; **Settings › General › AI coding agent permission prompts › Vibe** and the sessions widget's "Allow Vibe approvals on the phone"): the agent polls Vibe's local app server (`session/pendingCallbacks/read` on the loopback interface of the Vibe home folder's `active/app-servers` registry) and shows open approval callbacks on the phone through the existing approvals card. What the agent reads is open approval/user_input callbacks from the same Vibe home; what reaches the phone is the source ("Mistral Vibe"), the tool name as the card's title, and the callback's own choices verbatim (approve, approve_for_session, approve_permanently, deny, cancel_turn). The session id is not sent either. The high-risk badge is shown even for question kinds. The phone's answer is posted back locally via `session/pendingCallback/answer` with `{sessionId, callbackId, kind, output}`. Nothing else (no tool_input, no cwd, no title, no project) is sent to the phone. Everything stops when the Vibe switch or the widget option is turned off. The agent's log records the approval's id and the answer, like the other approval logs.
 - **llama-swap stats** (off by default; **Settings › General › llama-swap stats**): while a server address is set, the
   agent asks the [llama-swap](https://github.com/mostlygeek/llama-swap) router you point it at (its `/api/version`,
   `/v1/models` and `/api/metrics/activity` endpoints) on a configurable interval (default: every minute), and keeps
@@ -324,8 +334,8 @@ Last updated: 2026-11-26 (PhoneBox 0.9.30).
   screen, and removing the widget or turning its page off turns it off. On Linux it reads the default output's monitor with `parec` (PipeWire only, never a
   microphone: the capture is never moved or first linked to another source), and KDE Plasma's tray shows it as
   microphone use while it runs; with the switch off nothing is read.
-- **Mouse control for the Trackpad widget**: touches and scroll gestures are sent directly from the phone to the agent
-  on your computer (over USB or pinned-TLS Wi-Fi) to control the cursor and scroll. No mouse or gesture data is ever
+- **Mouse control for the Trackpad widget**: touches and scroll gestures from the Android or iOS app are sent directly
+  to the agent on your computer (over USB or pinned-TLS Wi-Fi) to control the cursor and scroll. No mouse or gesture data is ever
   recorded, stored or sent outside your local connection. It is active only while an enabled page contains the Trackpad
   widget with **Allow controlling the mouse from the phone** enabled (off by default).
   On a Mac, a three-, four- or five-finger gesture from the phone opens Mission Control or Apps, signals the Dock, or
@@ -343,8 +353,17 @@ the Android app removes everything on the phone.
 The Water intake widget stores the current local day's total and the next reminder in panel storage on that device.
 It sends no intake data to the desktop agent or an external service.
 
-WorkBuddy sessions and phone approvals are off by default. When enabled, WorkBuddy session cards use local status files and
-workspace names. When an enabled AI sessions widget allows WorkBuddy phone approvals, the hook sends pending
+WorkBuddy sessions and phone approvals are off by default. When enabled, WorkBuddy session cards use local status files,
+the chat transcripts beside them and workspace names. The status files are read first, and a chat whose status row is
+listed wins; a chat with no status row at all — WorkBuddy 5.12 answers chats without writing them, and a listed row is
+never replaced by its transcript — is looked for in
+`~/.workbuddy/projects/<workspace>/<sessionId>.jsonl`, where a window at the file's end (starting at 64 KiB and
+growing, only while no complete record is in it, up to an 8 MiB tail cap) is decoded into a temporary
+buffer, and only the file's own name, its write time and a workspace record's `cwd` are kept from it. The tail's
+last record can hold message text or tool output, so that text is decoded in the temporary buffer as part of
+parsing the record — but only those fields leave it: the conversation is never shown, stored or sent, and a
+transcript older than three hours is not opened at all. When an enabled AI sessions widget allows
+WorkBuddy phone approvals, the hook sends pending
 prompt details (session ID, workspace, working directory, tool, action details and any description) to the local
 agent. The paired phone receives the prompt and replies over USB or pinned TLS over Wi-Fi. Turn off **Ask on
 the phone** in WorkBuddy's settings section, disable the widget's approval option or remove the hook to stop it.
@@ -382,7 +401,8 @@ What each of the two folders is read for:
   The whole file is read into memory and parsed, so a description field is decoded along with the rest; nothing but
   each step's subject, status and update time is kept, and the parsed document is discarded, never stored or sent. The
   subject is kept, but it is only sent while the titles switch above is on. A running chat's row then shows "Generating
-  the design · 3/7" — or only "3/7" without it. The other steps' subjects go out only as part of the step list above. Nothing is read for a chat whose process has exited, and a chat with no
+  the design · 3/7" — or only "3/7" without it. The other steps' subjects go out only as part of the step list above. A status row whose process has exited is dropped; the same chat's fresh transcript can still make the row, and then its task list and change record are read as any other chat's — a chat found only through its transcript has no process to check, and is read for the three hours its transcript keeps moving (a status row that is listed always wins, so a chat is never read twice); turn off **Show
+  WorkBuddy sessions** and none of this is read. A chat with no
   task list shows no progress line at all rather than a made-up 0/0. A step file over 256 KB is skipped unread and the
   first 200 files of a chat are the ones counted, so a folder that does not look like a task list (or is being written
   unusually large) cannot cost the card its two-second refresh. A chat's list is kept in memory between refreshes and
@@ -451,7 +471,8 @@ but only while a page shows it, and the Ollama quota check (below, off by defaul
 | Crypto widget (phone) | `api.coingecko.com` | The coins and currency you chose |
 | Internet radio | `*.api.radio-browser.info`, `opml.radiotime.com`, the station's own stream server and logo host | Station searches, the station you play and its logo request |
 | Spotify control | `accounts.spotify.com`, `api.spotify.com` | Your own Spotify app's client ID and the sign-in you approve; the token is saved in `config.json.spotify.json` next to your settings |
-| Spotify queue covers (phone) | `i.scdn.co`, while a Spotify queue widget shows covers. Turn off with the widget's **Show covers** option | The request for each cover image |
+| Spotify library widget | `api.spotify.com`, only while a Spotify library widget is on an enabled page. Its scopes (`playlist-read-private`, `playlist-read-collaborative`, `user-library-read`) are asked for only then | Your Spotify access token (as with Spotify control) and requests for your playlists, a playlist's tracks (by its id) and your liked songs, a page at a time when the widget asks. The phone gets ids, names, artists and covers, kept in the agent's memory for at most 15 minutes. Removing the widget or turning its page off stops these reads |
+| Spotify queue covers (phone) | `i.scdn.co`, while a Spotify queue or Spotify library widget shows covers. Turn off with the widget's **Show covers** option | The request for each cover image |
 | Plex control (Caldera Amp) | The Plex server address you enter in Settings (which may be on the internet) and the player address (this computer, `127.0.0.1:32500`, by default). The widget's requests are made only while an enabled page shows a Plex queue or Plex playlists widget; remove the widget or disable its page to stop them. **Check Plex connection** and **Load Plex playlists** in Settings send one request each time you press them, with or without a widget. Opening a Plex playlists widget's options in the layout editor loads the playlist list from the server (with the token) once, when no list is loaded yet for the saved server address, token and player address; its **Refresh** button loads it again. Clearing the server address or the token stops both | To the server: the token you enter, in an `X-Plex-Token` header, and the requests for its identity, the current play queue, the list of audio playlists, and a new play queue when you start a playlist. To the player: timeline polls (what it is playing), the skip command when you tap a queued track, and the play command with the server's address and the new queue when you start a playlist, without the token. The addresses and token stay in `config.json`. |
 | Pairing over Wi-Fi without USB | `ersinkoc.github.io` (the page the QR code opens), then your computer | GitHub Pages serves the page and sees your IP address; the pairing details are after `#` in the link, which browsers never send, and the page removes them from the history. The phone then sends the one-time code only to your computer, over TLS pinned to its certificate |
 | Calendars | The iCal addresses you add | The request to that address |

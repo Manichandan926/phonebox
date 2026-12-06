@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "cs": {
     "strings": {
+      "s.ap.widgetSettingsTab": "Nastavení",
+      "s.ap.widgetAppearanceTab": "Vzhled",
+      "s.ap.useGlobalFill": "Použít globální výplň widgetů",
+      "s.ap.controlColor": "Barva pozadí tlačítek a seznamů",
+      "s.ap.controlFill": "Neprůhlednost pozadí tlačítek a seznamů",
+      "s.ap.textColor": "Barva textu",
+      "s.ap.elementColor": "Barva ikon a vybraného obrysu",
+      "s.ap.sliderColor": "Barva posuvníku",
+      "s.ap.sliderFill": "Neprůhlednost výplně posuvníku",
+      "s.display.noShadows": "Vypnout stíny",
+      "s.display.widgetFill": "Výplň pozadí widgetu",
       "s.llamaswap.title": "Statistiky llama-swap",
       "s.llamaswap.hint": "Zobrazí lokální LLM router na widgetu llama-swap: které modely jsou načteny, běžící požadavky s jejich dobou, požadavky a tokeny za dnešek, a rychlost generování (výchozí: vypnuto). Na telefon se posílají pouze počítadla, rychlost generování, názvy modelů a identifikátor a délka každého běžícího požadavku — nikdy prompty, požadavky ani odpovědi. Odesílá se také verze routeru a čas posledního požadavku.",
       "s.llamaswap.url": "Adresa serveru (prázdné = vypnuto)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "Zobrazí nedávné relace Mistral Vibe ve widgetu Relace AI (ve výchozím stavu vypnuto). Uchovávají se jen metadata relací a počítadla tokenů; prompty, odpovědi a argumenty nástrojů se nikdy nezobrazují, neukládají ani neodesílají.",
       "s.vibe.sessions": "Zobrazovat relace Vibe",
       "s.vibe.shareSessionTitles": "Zobrazovat názvy relací Vibe v telefonu (Vibe vytvoří název pro každou relaci)",
+      "s.vibe.approvalsHint": "Vyžádání povolení Mistral Vibe se dostávají na telefon prostřednictvím smyčkového připojení agentury k místnímu serveru aplikace Vibe. Platí stejné omezení podle widgetu jako u ostatních schválení.",
+      "s.vibe.askOnPhone": "Vyžádat na telefonu pro Vibe",
+      "s.vibe.timeout": "Vteřiny před převzetím terminálu",
+      "s.vibe.timeoutReinstall": "Tato změna se projeví u nových výzev; stávající výzvy používají hodnotu v době svého zobrazení.",
       "s.gentleShell.title": "Relace Gentle Shell",
       "s.gentleShell.hint": "Zobrazí nedávné relace Gentle Shell v widgetu relací AI (ve výchozím nastavení vypnuto). Gentle Shell používá vlastní složku agenta, takže jeho relace jsou samostatná položka vedle relací Pi. Ukládají se pouze metadata relace a počítadla tokenů; zadání, odpovědi a argumenty nástrojů se nikdy nezobrazují, neukládají ani neodesílají. (Jeden záznam, pokud Pi ukazuje na stejnou složku.)",
       "s.gentleShell.sessions": "Zobrazit relace Gentle Shell",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "SZ {n}"
     },
     "catalog": {
+      "Equalizer": "Ekvalizér",
+      "Allow turning the equalizer on and changing it from the phone": "Povolit zapínání a změny ekvalizéru z telefonu",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Desetipásmový ekvalizér pro vše, co tento počítač přehrává (Linux s PipeWire).",
       "Swap": "Swap",
       "Swap used": "Využité swap",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "Skrýt, když nejsou žádná nedávná upozornění (sousední widgety zaberou jeho místo)"
     },
     "panel": {
+      "Equalizer": "Ekvalizér",
+      "Equalizer on": "Ekvalizér zapnutý",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "Ekvalizér vypnutý",
+      "Turn on": "Zapnout",
+      "Turn off": "Vypnout",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Ekvalizér potřebuje PipeWire (pipewire, pw-cli, pw-dump a pactl)",
+      "The equalizer is available on Linux only": "Ekvalizér je dostupný pouze v Linuxu",
       "Swap": "Swap",
       "SWAP": "SWAP",
       "No swap": "Žádný swap",

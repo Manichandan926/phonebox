@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ar": {
     "strings": {
+      "s.ap.widgetSettingsTab": "الإعدادات",
+      "s.ap.widgetAppearanceTab": "المظهر",
+      "s.ap.useGlobalFill": "استخدام تعبئة الأدوات العامة",
+      "s.ap.controlColor": "لون خلفية الأزرار والقوائم",
+      "s.ap.controlFill": "عتامة خلفية الأزرار والقوائم",
+      "s.ap.textColor": "لون النص",
+      "s.ap.elementColor": "لون الأيقونات والحد المحدد",
+      "s.ap.sliderColor": "لون شريط التمرير",
+      "s.ap.sliderFill": "عتامة تعبئة شريط التمرير",
+      "s.display.noShadows": "تعطيل الظلال",
+      "s.display.widgetFill": "تعبئة خلفية الأداة",
       "s.llamaswap.title": "إحصاءات llama-swap",
       "s.llamaswap.hint": "يعرض موجِّه LLM المحلي في ودجة llama-swap: أي النماذج محمَّلة، والطلبات الجارية مع مضيها، وطلبات اليوم مع الرموز، وسرعة التوليد (معطَّل افتراضيًا). لا يُرسَل إلى الهاتف إلا العدّادات وأسماء النماذج وهوية كل طلب جارٍ وزمانه — لا المطالبات ولا الطلبات ولا الردود قطّ. تُرسل أيضًا نسخة الموجّه ووقت آخر طلب.",
       "s.llamaswap.url": "عنوان الخادم (فارغ = إيقاف)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "يعرض جلسات Mistral Vibe الأخيرة في أداة جلسات الذكاء الاصطناعي (معطّل افتراضيًا). تُحفظ بيانات الجلسة وعدّادات الرموز فقط؛ لا تُعرض المطالبات والردود ووسائط الأدوات ولا تُخزَّن ولا تُرسَل أبدًا.",
       "s.vibe.sessions": "عرض جلسات Vibe",
       "s.vibe.shareSessionTitles": "عرض عناوين جلسات Vibe على الهاتف (يكتب Vibe عنوانًا لكل جلسة)",
+      "s.vibe.approvalsHint": "تصل طلبات الموافقة الخاصة بـ Vibe إلى الهاتف من خلال اتصال loopback للوكيل إلى خادم تطبيق Vibe المحلي. مغلق حتى تقوم بتشغيله هنا. تحتاج الموافقات أيضًا إلى تفعيل خيار «السماح بموافقات Vibe على الهاتف» في أداة جلسات الذكاء الاصطناعي.",
+      "s.vibe.askOnPhone": "الطلب على الهاتف لـ Vibe",
+      "s.vibe.timeout": "ثواني قبل أن يستولي الطرفية",
+      "s.vibe.timeoutReinstall": "يستغرق هذا التغيير مفعولا بالنسبة للمطالبات الجديدة؛ تستخدم المطالبات الحالية القيمة عند ظهورها.",
       "s.gentleShell.title": "جلسات Gentle Shell",
       "s.gentleShell.hint": "يعرض جلسات Gentle Shell الأخيرة في أداة جلسات الذكاء الاصطناعي (متوقف افتراضيًا). يستخدم Gentle Shell مجلد وكيل خاصًا به، لذلك تظهر جلساته كإدخال منفصل بجوار جلسات Pi. تُحفظ بيانات الجلسة الوصفية وعدادات الرموز فقط؛ لا تُعرض الأوامر والردود ومعاملات الأدوات ولا تُخزَّن أو تُرسَل أبدًا. (مدخل واحد إذا كان Pi يشير إلى المجلد نفسه.)",
       "s.gentleShell.sessions": "إظهار جلسات Gentle Shell",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "خاص {n}"
     },
     "catalog": {
+      "Equalizer": "المعادل",
+      "Allow turning the equalizer on and changing it from the phone": "السماح بتشغيل المعادل وتغييره من الهاتف",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "معادل من عشرة نطاقات لكل ما يشغّله هذا الكمبيوتر (Linux مع PipeWire).",
       "Swap": "ذاكرة التبديل",
       "Swap used": "ذاكرة التبديل المستخدمة",
       "1": "1",
@@ -2064,6 +2082,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "الإخفاء عند عدم وجود تنبيهات حديثة (تأخذ الأدوات المجاورة مكانه)"
     },
     "panel": {
+      "Equalizer": "المعادل",
+      "Equalizer on": "المعادل قيد التشغيل",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "المعادل متوقف",
+      "Turn on": "تشغيل",
+      "Turn off": "إيقاف",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "يحتاج المعادل إلى PipeWire (pipewire وpw-cli وpw-dump وpactl)",
+      "The equalizer is available on Linux only": "المعادل متاح على Linux فقط",
       "Swap": "ذاكرة التبديل",
       "SWAP": "ذاكرة التبديل",
       "No swap": "لا توجد ذاكرة تبديل",

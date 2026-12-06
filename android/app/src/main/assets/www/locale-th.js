@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "th": {
     "strings": {
+      "s.ap.widgetSettingsTab": "การตั้งค่า",
+      "s.ap.widgetAppearanceTab": "รูปลักษณ์",
+      "s.ap.useGlobalFill": "ใช้การเติมวิดเจ็ตทั่วทั้งระบบ",
+      "s.ap.controlColor": "สีพื้นหลังของปุ่มและรายการ",
+      "s.ap.controlFill": "ความทึบของพื้นหลังปุ่มและรายการ",
+      "s.ap.textColor": "สีข้อความ",
+      "s.ap.elementColor": "สีไอคอนและเส้นขอบที่เลือก",
+      "s.ap.sliderColor": "สีแถบเลื่อน",
+      "s.ap.sliderFill": "ความทึบของการเติมแถบเลื่อน",
+      "s.display.noShadows": "ปิดใช้งานเงา",
+      "s.display.widgetFill": "การเติมพื้นหลังวิดเจ็ต",
       "s.llamaswap.title": "สถิติ llama-swap",
       "s.llamaswap.hint": "แสดง LLM router บนเครื่องใน widget llama-swap: โมเดลที่โหลด คำขอที่กำลังทำงานพร้อมเวลาที่ใช้แล้ว คำขอและโทเคนวันนี้ และความเร็วในการสร้าง (ปิดตามค่าเริ่มต้น) มีเพียงตัวนับ ชื่อโมเดล และ id กับเวลาของคำขอที่กำลังทำงานที่ถูกส่งขึ้นโทรศัพท์ — ไม่เคยส่ง prompt คำขอ หรือคำตอบ. เวอร์ชันของเราเตอร์และเวลาของคำขอล่าสุดจะถูกส่งไปด้วย",
       "s.llamaswap.url": "ที่อยู่เซิร์ฟเวอร์ (ว่าง = ปิด)",
@@ -65,6 +76,10 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.vibe.hint": "แสดงเซสชัน Mistral Vibe ล่าสุดในวิดเจ็ตเซสชัน AI (ปิดไว้โดยค่าเริ่มต้น) เก็บเฉพาะข้อมูลเมตาของเซสชันและจำนวนโทเค็น ไม่แสดง เก็บ หรือส่งพรอมต์ คำตอบ และอาร์กิวเมนต์ของเครื่องมือ",
       "s.vibe.sessions": "แสดงเซสชัน Vibe",
       "s.vibe.shareSessionTitles": "แสดงชื่อเซสชัน Vibe บนโทรศัพท์ (Vibe สร้างชื่อให้แต่ละเซสชัน)",
+      "s.vibe.approvalsHint": "คำร้องขออนุมัติ Mistral Vibe จะส่งถึงโทรศัพท์ผ่านการเชื่อมต่อลูปแบ็กของเอเจนต์ไปยังเซิร์ฟเวอร์แอป Vibe ท้องถิ่น ปิดอยู่จนกว่าจะเปิดใช้ที่นี่ และต้องเปิดตัวเลือกในวิดเจ็ต AI sessions ด้วยเช่นเดียวกับการอนุมัติอื่น",
+      "s.vibe.askOnPhone": "ขอที่โทรศัพท์สำหรับ Vibe",
+      "s.vibe.timeout": "วินาทีก่อนที่เทอร์มินัลจะเข้าควบคุม",
+      "s.vibe.timeoutReinstall": "การเปลี่ยนแปลงนี้จะมีผลสำหรับข้อความแจ้งใหม่ ข้อความแจ้งที่มีอยู่จะใช้ค่าที่แสดงไว้",
       "s.gentleShell.title": "เซสชัน Gentle Shell",
       "s.gentleShell.hint": "แสดงเซสชัน Gentle Shell ล่าสุดบนวิดเจ็ตเซสชัน AI (ปิดโดยค่าเริ่มต้น) Gentle Shell ใช้โฟลเดอร์ agent ของตัวเอง เซสชันจึงแสดงเป็นรายการแยกข้างเซสชันของ Pi เก็บเฉพาะข้อมูลเมตาของเซสชันและตัวนับโทเค็น พรอมต์ คำตอบ และอาร์กิวเมนต์ของเครื่องมือจะไม่ถูกแสดง จัดเก็บ หรือส่ง (หนึ่งรายการหาก Pi ชี้ไปที่โฟลเดอร์เดียวกัน)",
       "s.gentleShell.sessions": "แสดงเซสชัน Gentle Shell",
@@ -1259,6 +1274,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "w.discord.dmCount": "DM {n}"
     },
     "catalog": {
+      "Equalizer": "อีควอไลเซอร์",
+      "Allow turning the equalizer on and changing it from the phone": "อนุญาตให้เปิดและเปลี่ยนอีควอไลเซอร์จากโทรศัพท์",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "อีควอไลเซอร์ 10 แบนด์สำหรับทุกเสียงที่คอมพิวเตอร์เครื่องนี้เล่น (Linux ที่ใช้ PipeWire)",
       "Swap": "สวอป",
       "Swap used": "สวอปที่ใช้",
       "1": "1",
@@ -2029,6 +2047,14 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Hide when there are no recent pings (the widgets next to it take its place)": "ซ่อนเมื่อไม่มีแจ้งเตือนล่าสุด (วิดเจ็ตข้างเคียงจะใช้พื้นที่แทน)"
     },
     "panel": {
+      "Equalizer": "อีควอไลเซอร์",
+      "Equalizer on": "อีควอไลเซอร์เปิดอยู่",
+      "{name} Hz": "{name} Hz",
+      "Equalizer off": "อีควอไลเซอร์ปิดอยู่",
+      "Turn on": "เปิด",
+      "Turn off": "ปิด",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "อีควอไลเซอร์ต้องใช้ PipeWire (pipewire, pw-cli, pw-dump และ pactl)",
+      "The equalizer is available on Linux only": "อีควอไลเซอร์ใช้ได้บน Linux เท่านั้น",
       "Swap": "สวอป",
       "SWAP": "สวอป",
       "No swap": "ไม่มีสวอป",

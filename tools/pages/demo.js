@@ -1067,6 +1067,42 @@
         // (shortcuts: the ids of your shortcuts that start a program in the game's folder; none here)
         others: mine.length ? DEMO_OTHERS.map(([id, name, source]) => ({ id, name, source, cover: false, shortcuts: [] })) : [] });
     }
+    // the File dial: a made-up tree. Ids stand for paths, like the agent's; each part follows the asking widget's own option
+    if (path.startsWith('/api/files/')) {
+      const opts = panelWidget(await config(), q.get('widget'), 'filedial')?.options;
+      const fail = (code, error) => json({ error, code }, 400);
+      if (!opts) return fail('nowidget', 'This request does not come from a File dial widget');
+      const TREE = { name: 'This computer', dir: true, kids: [
+        { name: 'Home', dir: true, kids: [
+          { name: 'Documents', dir: true, kids: [{ name: 'notes.txt', size: 1234, text: 'Shopping list\n- milk\n- bread' }, { name: 'Projects', dir: true, kids: [{ name: 'phonebox', dir: true, kids: [{ name: 'README.md', size: 9000, text: '# PhoneBox' }] }] }] },
+          { name: 'Pictures', dir: true, kids: [{ name: 'photo.png', size: 52000, image: true }] },
+          { name: 'Downloads', dir: true, kids: [{ name: 'setup.exe', size: 4200000, program: true }, { name: 'report.pdf', size: 880000 }] }] },
+        { name: '/', dir: true, kids: [{ name: 'etc', dir: true, kids: [] }, { name: 'usr', dir: true, kids: [] }] }] };
+      const find = (id) => { const walk = (n, p) => (p === id ? n : (n.kids || []).map((k, i) => walk(k, p + '/' + i)).find(Boolean)); return id ? walk(TREE, 'r') : TREE; };
+      const idOf = (p, i) => p + '/' + i;
+      const node = find(q.get('id') || null);
+      const base = q.get('id') || 'r';
+      if (path === '/api/files/list') {
+        if (opts.browse !== true) return fail('off', 'Turn on "Let the phone browse files" in this File dial widget\'s settings');
+        if (!node || !node.dir) return fail('gone', 'That file or folder is no longer there');
+        const entries = (node.kids || []).map((k, i) => ({ id: idOf(base, i), name: k.name, dir: !!k.dir, size: k.size || 0, modified: Math.floor(now() / 1000) - 86400 * (i + 1) }));
+        return json({ id: q.get('id') || null, root: !q.get('id'), total: entries.length, truncated: false, offset: 0, entries });
+      }
+      if (!node || node.dir) return fail('gone', 'That file or folder is no longer there');
+      if (path === '/api/files/preview') {
+        if (opts.allowPreview !== true) return fail('previewoff', 'Turn on "Let the phone read files" in this File dial widget\'s settings');
+        return json(node.text != null ? { kind: 'text', name: node.name, size: node.size, text: node.text, truncated: false }
+          : { kind: 'none', name: node.name, size: node.size, truncated: false });
+      }
+      if (path === '/api/files/open') {
+        if (opts.allowOpen !== true) return fail('openoff', 'Turn on "Let the phone open files on the computer" in this File dial widget\'s settings');
+        return node.program ? fail('program', 'That is a program: it needs Run, not Open') : json({ ok: true });
+      }
+      if (path === '/api/files/execute') {
+        if (opts.allowExecute !== true) return fail('executeoff', 'Turn on "Let the phone run programs" in this File dial widget\'s settings');
+        return node.program ? json({ ok: true }) : fail('notrunnable', 'That file cannot be run from here');
+      }
+    }
     // the favorites picker lists the games found outside Steam too, by name, like the agent
     if (path === '/api/steam/games') {
       return json([...DEMO_GAMES, ...DEMO_OTHERS].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name)));

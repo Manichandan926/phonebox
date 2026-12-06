@@ -160,6 +160,7 @@ AddMonitor<BambuMonitor>(builder.Services);
 AddMonitor<OctoPrintMonitor>(builder.Services);
 AddMonitor<WebsiteMonitor>(builder.Services);
 builder.Services.AddSingleton<SteamLibrary>();
+builder.Services.AddSingleton<FileBrowser>();
 // covers from the Steam store for the games found outside Steam: asked only while a widget's option is on (checked per request)
 builder.Services.AddSingleton(sp => new GameCovers(sp.GetRequiredService<ILogger<GameCovers>>(),
     wanted: () => GameCovers.WantedBy(sp.GetRequiredService<ConfigStore>().Get())));
@@ -1010,6 +1011,25 @@ app.MapPost("/api/steam/launch", (string? id, string? widget, HttpRequest req, S
         : library.Launch(req.Headers["X-PhoneBox-Device"].ToString(), widget, id)) is { } refused
         ? Results.BadRequest(new { error = refused.Error, code = refused.Code })
         : Results.Ok(new { ok = true }));
+// The File dial widget: browse this computer's files and folders, read a file, open it, run it. Every part is off by default and
+// decided by the asking widget's own options ("widget=pageId/widgetId"; FileBrowser checks them). The phone never sends a path:
+// it sends the ids the agent handed out in a listing.
+app.MapGet("/api/files/list", (string? widget, string? id, int? offset, HttpRequest req, FileBrowser files) =>
+{
+    var (listing, error) = files.List(req.Headers["X-PhoneBox-Device"].ToString(), widget, id, offset ?? 0);
+    return error is null ? Results.Json(listing) : Results.BadRequest(new { error = error.Error, code = error.Code });
+});
+app.MapGet("/api/files/preview", (string? widget, string? id, HttpRequest req, FileBrowser files) =>
+{
+    var (preview, error) = files.Preview(req.Headers["X-PhoneBox-Device"].ToString(), widget, id);
+    return error is null ? Results.Json(preview) : Results.BadRequest(new { error = error.Error, code = error.Code });
+});
+app.MapPost("/api/files/open", (string? widget, string? id, HttpRequest req, FileBrowser files) =>
+    files.Open(req.Headers["X-PhoneBox-Device"].ToString(), widget, id) is { } refused
+        ? Results.BadRequest(new { error = refused.Error, code = refused.Code }) : Results.Ok(new { ok = true }));
+app.MapPost("/api/files/execute", (string? widget, string? id, HttpRequest req, FileBrowser files) =>
+    files.Execute(req.Headers["X-PhoneBox-Device"].ToString(), widget, id) is { } refused
+        ? Results.BadRequest(new { error = refused.Error, code = refused.Code }) : Results.Ok(new { ok = true }));
 // Synced lyrics of the track playing now, from LRCLIB, for the asking widget ("widget=pageId/widgetId"): only when that
 // widget is on an enabled page with "Look up lyrics on LRCLIB" turned on (off by default). The track is the one Now playing
 // shows (the agent's own media snapshot, with PhoneBox's Internet Radio in its place while that plays or is paused, which
